@@ -67,6 +67,9 @@ class volume_calculator {
 
     /**
      * Construct.
+     *
+     * @param mixed $nominalhours
+     * @param mixed $activities
      */
     public function __construct($nominalhours, $activities) {
         $this->nominalhours = max(1, (int)$nominalhours);
@@ -169,6 +172,8 @@ class volume_calculator {
 
     /**
      * Lookup nominal hours.
+     *
+     * @param mixed $unitcode
      */
     public static function lookup_nominal_hours($unitcode) {
         global $DB;

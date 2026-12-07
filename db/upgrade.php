@@ -25,6 +25,8 @@
 
 /**
  * Xmldb courseinfo upgrade.
+ *
+ * @param mixed $oldversion
  */
 function xmldb_courseinfo_upgrade($oldversion) {
     global $DB;

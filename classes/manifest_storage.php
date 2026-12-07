@@ -41,6 +41,9 @@ class manifest_storage {
 
     /**
      * Compress.
+     *
+     * @param string|null $data
+     * @return string|null
      */
     public static function compress(?string $data): ?string {
         if ($data === null || $data === '') {
@@ -60,6 +63,9 @@ class manifest_storage {
 
     /**
      * Decompress.
+     *
+     * @param string|null $data
+     * @return string|null
      */
     public static function decompress(?string $data): ?string {
         if ($data === null || $data === '') {

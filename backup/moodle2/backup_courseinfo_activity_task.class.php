@@ -45,6 +45,8 @@ class backup_courseinfo_activity_task extends backup_activity_task {
 
     /**
      * Encode content links.
+     *
+     * @param mixed $content
      */
     public static function encode_content_links($content) {
         return $content;

@@ -31,6 +31,9 @@ class generator {
 
     /**
      * Native estimate.
+     *
+     * @param array $brief
+     * @return int
      */
     public static function native_estimate(array $brief): int {
         return self::PRICE_PER_GENERATION;
@@ -38,6 +41,10 @@ class generator {
 
     /**
      * Native generate.
+     *
+     * @param int $cmid
+     * @param array $brief
+     * @return string
      */
     public static function native_generate(int $cmid, array $brief): string {
         global $CFG, $DB;
@@ -145,6 +152,10 @@ class generator {
 
     /**
      * Native status.
+     *
+     * @param int $cmid
+     * @param string $jobid
+     * @return array
      */
     public static function native_status(int $cmid, string $jobid): array {
         global $CFG, $DB;
@@ -211,6 +222,9 @@ class generator {
 
     /**
      * Native save result.
+     *
+     * @param int $cmid
+     * @param array $result
      */
     public static function native_save_result(int $cmid, array $result): void {
         global $DB;
@@ -231,6 +245,9 @@ class generator {
 
     /**
      * Estimate.
+     *
+     * @param array $brief
+     * @return int
      */
     public static function estimate(array $brief): int {
         return \local_aicoursebuilder\local\generator_runtime::estimate(self::COMPONENT, $brief);
@@ -238,6 +255,10 @@ class generator {
 
     /**
      * Generate.
+     *
+     * @param int $cmid
+     * @param array $brief
+     * @return string
      */
     public static function generate(int $cmid, array $brief): string {
         return \local_aicoursebuilder\local\generator_runtime::generate(self::COMPONENT, $cmid, $brief);
@@ -245,6 +266,10 @@ class generator {
 
     /**
      * Status.
+     *
+     * @param int $cmid
+     * @param string $jobid
+     * @return array
      */
     public static function status(int $cmid, string $jobid): array {
         return \local_aicoursebuilder\local\generator_runtime::status(self::COMPONENT, $cmid, $jobid);

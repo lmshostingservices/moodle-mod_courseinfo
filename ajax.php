@@ -91,6 +91,10 @@ function courseinfo_report_usage($context, $reply, $description, $ref = '') {
 
 /**
  * Courseinfo api call.
+ *
+ * @param string $url
+ * @param \stdClass $data
+ * @param \stdClass $config
  */
 function courseinfo_api_call($url, $data, $config) {
     // Bring your own AI: answered on this site's own AI, no LMS Labs call and no credits.

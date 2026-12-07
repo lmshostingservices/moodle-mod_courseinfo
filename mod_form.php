@@ -169,6 +169,8 @@ class mod_courseinfo_mod_form extends moodleform_mod {
 
     /**
      * Data preprocessing.
+     *
+     * @param mixed $defaultvalues
      */
     public function data_preprocessing(&$defaultvalues) {
         $defaultvalues['framework'] = $defaultvalues['framework'] ?? 'vet';
@@ -200,6 +202,8 @@ class mod_courseinfo_mod_form extends moodleform_mod {
 
     /**
      * Lookup nominal hours.
+     *
+     * @param mixed $unitcode
      */
     private function lookup_nominal_hours($unitcode) {
         global $DB;

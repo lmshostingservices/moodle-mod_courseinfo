@@ -35,6 +35,8 @@ class scanner {
 
     /**
      * Construct.
+     *
+     * @param int $courseid
      */
     public function __construct($courseid) {
         global $DB;
@@ -99,6 +101,9 @@ class scanner {
 
     /**
      * Scan activity.
+     *
+     * @param \stdClass $cm
+     * @param mixed $section
      */
     protected function scan_activity($cm, $section) {
         $base = [
@@ -141,6 +146,9 @@ class scanner {
 
     /**
      * Scan contentcreator.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_contentcreator($cm, $base) {
         global $DB;
@@ -192,6 +200,9 @@ class scanner {
 
     /**
      * Scan aiactivities.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_aiactivities($cm, $base) {
         global $DB;
@@ -257,6 +268,9 @@ class scanner {
 
     /**
      * Scan aiknowledgecheck.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_aiknowledgecheck($cm, $base) {
         global $DB;
@@ -289,6 +303,9 @@ class scanner {
 
     /**
      * Scan assign.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_assign($cm, $base) {
         global $DB;
@@ -331,6 +348,9 @@ class scanner {
 
     /**
      * Scan practicalassessment.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_practicalassessment($cm, $base) {
         global $DB;
@@ -356,6 +376,9 @@ class scanner {
 
     /**
      * Scan quiz.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_quiz($cm, $base) {
         global $DB;
@@ -384,6 +407,9 @@ class scanner {
 
     /**
      * Scan forum.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_forum($cm, $base) {
         global $DB;
@@ -401,6 +427,9 @@ class scanner {
 
     /**
      * Scan resource.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_resource($cm, $base) {
         $base['type'] = 'resource';
@@ -418,6 +447,9 @@ class scanner {
 
     /**
      * Scan aivideoactivity.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_aivideoactivity($cm, $base) {
         global $DB;
@@ -432,6 +464,9 @@ class scanner {
 
     /**
      * Scan generic.
+     *
+     * @param \stdClass $cm
+     * @param mixed $base
      */
     protected function scan_generic($cm, $base) {
         // LMS Labs activities that have no scanner of their own still get their real name and type.

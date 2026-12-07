@@ -39,6 +39,8 @@ class restore_courseinfo_activity_structure_step extends restore_activity_struct
 
     /**
      * Process courseinfo.
+     *
+     * @param \stdClass $data
      */
     protected function process_courseinfo($data) {
         global $DB;

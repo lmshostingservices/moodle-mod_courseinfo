@@ -24,6 +24,8 @@
 
 /**
  * Courseinfo supports.
+ *
+ * @param mixed $feature
  */
 function courseinfo_supports($feature) {
     switch ($feature) {
@@ -42,6 +44,9 @@ function courseinfo_supports($feature) {
 
 /**
  * Courseinfo add instance.
+ *
+ * @param \stdClass $data
+ * @param mixed|null $mform
  */
 function courseinfo_add_instance($data, $mform = null) {
     global $DB;
@@ -54,6 +59,9 @@ function courseinfo_add_instance($data, $mform = null) {
 
 /**
  * Courseinfo update instance.
+ *
+ * @param \stdClass $data
+ * @param mixed|null $mform
  */
 function courseinfo_update_instance($data, $mform = null) {
     global $DB;
@@ -122,6 +130,8 @@ function courseinfo_pack_framework_fields($data) {
 
 /**
  * Courseinfo delete instance.
+ *
+ * @param int $id
  */
 function courseinfo_delete_instance($id) {
     global $DB;
@@ -134,6 +144,11 @@ function courseinfo_delete_instance($id) {
 
 /**
  * Courseinfo view.
+ *
+ * @param mixed $courseinfo
+ * @param \stdClass $course
+ * @param \stdClass $cm
+ * @param \context $context
  */
 function courseinfo_view($courseinfo, $course, $cm, $context) {
     $event = \mod_courseinfo\event\course_module_viewed::create([
@@ -151,6 +166,8 @@ function courseinfo_view($courseinfo, $course, $cm, $context) {
 
 /**
  * Courseinfo get coursemodule info.
+ *
+ * @param mixed $coursemodule
  */
 function courseinfo_get_coursemodule_info($coursemodule) {
     global $DB;
@@ -168,6 +185,8 @@ function courseinfo_get_coursemodule_info($coursemodule) {
 
 /**
  * Courseinfo require manage.
+ *
+ * @param \context $context
  */
 function courseinfo_require_manage($context) {
     if (has_capability('mod/courseinfo:manage', $context)) {

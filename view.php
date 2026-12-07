@@ -467,6 +467,8 @@ echo $OUTPUT->footer();
 
 /**
  * Courseinfo render volume panel.
+ *
+ * @param mixed $vol
  */
 function courseinfo_render_volume_panel($vol) {
     /* BUG-CI-VOLCSS: Rewritten to match the section-card design used by AI-generated
