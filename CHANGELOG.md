@@ -1,5 +1,9 @@
 # AI Course Information
 
+## [1.1.2] - 2026-12-07
+
+- Store release of the 1.1.1 fixes. 1.1.1 was tagged on GitHub but never reached the lms-labs.com store, so it is released again under a new number with no code change. Nothing to do after upgrading.
+
 ## [1.1.1] - 2026-12-07
 
 - Fixed: opening the activity page without an id gave a fatal error on Moodle 5.2 and 5.3, because Moodle removed the old print_error() function. It now shows Moodle's normal "missing parameter" message.
