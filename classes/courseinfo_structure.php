@@ -16,8 +16,6 @@
 
 namespace mod_courseinfo;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Audit-derived section and field structure for course information documents.
  *
@@ -33,7 +31,7 @@ defined('MOODLE_INTERNAL') || die();
  * @package   mod_courseinfo
  * @since     v1.0.38
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class courseinfo_structure {
     /**
@@ -55,7 +53,7 @@ class courseinfo_structure {
                 'required' => true,
                 'fields'   => [
                     'course_title' => true,
-                    'course_code'  => false, // Optional: only required for accredited units
+                    'course_code'  => false, // Optional: only required for accredited units.
                 ],
             ],
 
@@ -64,7 +62,7 @@ class courseinfo_structure {
                 'required' => true,
                 'fields'   => [
                     'introduction'  => true,
-                    'trainer_video' => false, // Optional: populated when video is available
+                    'trainer_video' => false, // Optional: populated when video is available.
                 ],
             ],
 
@@ -111,7 +109,7 @@ class courseinfo_structure {
                 'required' => true,
                 'fields'   => [
                     'pathways'     => true,
-                    'licensing'    => false, // Optional: only for licensed occupations
+                    'licensing'    => false, // Optional: only for licensed occupations.
                     'job_outcomes' => true,
                 ],
             ],

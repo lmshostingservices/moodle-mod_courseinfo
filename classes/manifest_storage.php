@@ -30,13 +30,13 @@
 
 namespace mod_courseinfo;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Manifest storage.
  */
 class manifest_storage {
+    /** @var int Threshold. */
     const THRESHOLD = 524288;
+    /** @var string Prefix. */
     const PREFIX    = 'gz:';
 
     /**
@@ -54,7 +54,7 @@ class manifest_storage {
             return $data;
         }
         $result = self::PREFIX . base64_encode($compressed);
-        error_log('[CI SAVE] Compressed ' . strlen($data) . ' B → ' . strlen($result) . ' B');
+        debugging('[CI SAVE] Compressed ' . strlen($data) . ' B → ' . strlen($result) . ' B', DEBUG_DEVELOPER);
         return $result;
     }
 

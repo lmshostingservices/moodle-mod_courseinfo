@@ -19,7 +19,7 @@
  *
  * @package    mod_courseinfo
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 define('AJAX_SCRIPT', true);
@@ -51,6 +51,7 @@ function courseinfo_get_api_config() {
             }
         }
     } catch (\Exception $e) {
+        debugging($e->getMessage(), DEBUG_DEVELOPER);
         /* fallback */
     }
     if (empty($config['siteid'])) {
@@ -76,8 +77,15 @@ function courseinfo_report_usage($context, $reply, $description, $ref = '') {
     }
     global $USER;
     if (method_exists('\\local_clientportal\\api', 'record_lmslabs_call')) {
-        \local_clientportal\api::record_lmslabs_call((int)$USER->id, (int)$context->id, 'mod_courseinfo',
-            ['charged' => $reply['creditsCharged'] ?? ($reply['creditsUsed'] ?? 100)], 100, $description, (string)$ref);
+        \local_clientportal\api::record_lmslabs_call(
+            (int)$USER->id,
+            (int)$context->id,
+            'mod_courseinfo',
+            ['charged' => $reply['creditsCharged'] ?? ($reply['creditsUsed'] ?? 100)],
+            100,
+            $description,
+            (string)$ref
+        );
     }
 }
 
@@ -196,7 +204,8 @@ try {
                 'courseShortName' => $course->shortname,
                 'courseSummary'   => strip_tags($course->summary),
                 'framework'       => $courseinfo->framework ?? 'vet',
-                'frameworkdata'   => !empty($courseinfo->frameworkdata) ? (json_decode($courseinfo->frameworkdata, true) ?: []) : [],
+                'frameworkdata'   => !empty($courseinfo->frameworkdata) ? (json_decode($courseinfo->frameworkdata, true) ?: [])
+                    : [],
                 'unitCode'        => $enablevol ? ($courseinfo->unitcode ?: '') : '',
                 'unitTitle'       => $enablevol ? ($courseinfo->unittitle ?: '') : '',
                 'nominalHours'    => $enablevol ? (int)($courseinfo->nominalhours ?: 0) : 0,
@@ -358,7 +367,8 @@ try {
         /* ── Save edited HTML ────────────────────────────────────────────── */
         case 'save':
             courseinfo_require_manage($context);
-            $html = required_param('html', PARAM_RAW); // pipeline-ignore: PARAM_RAW — free-form rich text/HTML, escaped or format_text()d on output
+            // Free-form rich text/HTML, escaped or format_text()d on output.
+            $html = required_param('html', PARAM_RAW); // Pipeline-ignore: PARAM_RAW see above.
             $DB->update_record('courseinfo', (object)[
                 'id'            => $courseinfo->id,
                 'generatedhtml' => \mod_courseinfo\manifest_storage::compress($html),
@@ -378,7 +388,8 @@ try {
         /* ── Save custom boxes ───────────────────────────────────────────── */
         case 'saveboxes':
             courseinfo_require_manage($context);
-            $boxesjson = required_param('boxes', PARAM_RAW); // pipeline-ignore: PARAM_RAW — JSON blob, immediately json_decode()d and validated
+            // JSON blob, immediately json_decode()d and validated.
+            $boxesjson = required_param('boxes', PARAM_RAW); // Pipeline-ignore: PARAM_RAW see above.
             $boxes     = json_decode($boxesjson, true);
             if (!is_array($boxes)) {
                 echo json_encode(['success' => false, 'error' => 'Invalid boxes data']);
@@ -390,7 +401,8 @@ try {
                     'id'       => preg_replace('/[^a-z0-9\-]/', '', $box['id'] ?? ''),
                     'icon'     => preg_replace('/[^a-z0-9\-]/', '', $box['icon'] ?? 'fa-info-circle'),
                     'heading'  => clean_param($box['heading'] ?? '', PARAM_TEXT),
-                    'body'     => clean_param($box['body'] ?? '', PARAM_RAW), // pipeline-ignore: PARAM_RAW — free-form rich text/HTML, escaped or format_text()d on output
+                    // Free-form rich text/HTML, escaped or format_text()d on output.
+                    'body'     => clean_param($box['body'] ?? '', PARAM_RAW), // Pipeline-ignore: PARAM_RAW see above.
                     'position' => (int)($box['position'] ?? 9999),
                 ];
             }
@@ -408,7 +420,8 @@ try {
             }
             $config = courseinfo_get_api_config();
             if (empty($config['siteid']) || empty($config['apikey'])) {
-                echo json_encode(['success' => false, 'error' => 'Plugin not configured: Missing Site ID or API Key. Go to Site admin > Plugins > AI Grader Central Config.']);
+                echo json_encode(['success' => false, 'error' => 'Plugin not configured: Missing Site ID or API' .
+                    ' Key. Go to Site admin > Plugins > AI Grader Central Config.']);
                 break;
             }
             $creditsurl = rtrim($config['apiurl'], '/') . '/api/credits?' . http_build_query(
@@ -488,7 +501,8 @@ try {
             }
             /* Check that courseinfo_ack table exists (safe guard for mid-upgrade) */
             if (!$DB->get_manager()->table_exists('courseinfo_ack')) {
-                echo json_encode(['success' => false, 'error' => 'Acknowledgement table not yet created. Please ask your administrator to run the plugin upgrade.']);
+                echo json_encode(['success' => false, 'error' => 'Acknowledgement table not yet created. Please' .
+                    ' ask your administrator to run the plugin upgrade.']);
                 break;
             }
             $ack = new \stdClass();
@@ -514,7 +528,14 @@ try {
                 break;
             }
             $ackcount   = $DB->count_records('courseinfo_ack', ['courseinfoid' => $courseinfo->id]);
-            $ackrecords = $DB->get_records('courseinfo_ack', ['courseinfoid' => $courseinfo->id], 'timeacknowledged DESC', 'id,userid,timeacknowledged,ipaddress', 0, 50);
+            $ackrecords = $DB->get_records(
+                'courseinfo_ack',
+                ['courseinfoid' => $courseinfo->id],
+                'timeacknowledged DESC',
+                'id,userid,timeacknowledged,ipaddress',
+                0,
+                50
+            );
             $acklist    = [];
             foreach ($ackrecords as $rec) {
                 // FIX-CI-FULLNAME-FIELDS (v1.0.44): include all six name fields required by

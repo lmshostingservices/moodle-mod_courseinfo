@@ -16,8 +16,6 @@
 
 namespace mod_courseinfo\aicoursebuilder;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * AI Course Builder adapter for AI Course Information.
  *
@@ -26,7 +24,9 @@ defined('MOODLE_INTERNAL') || die();
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class generator {
+    /** @var string Component. */
     private const COMPONENT = 'mod_courseinfo';
+    /** @var int Price per generation. */
     private const PRICE_PER_GENERATION = 100;
 
     /**
@@ -83,6 +83,7 @@ class generator {
             $themeconfig = \theme_config::load($CFG->theme);
             $primarycolour = $themeconfig->settings->brandcolor ?? $primarycolour;
         } catch (\Throwable $e) {
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
             // Retain the module's existing documented default when theme settings are absent.
         }
         $payload = [
@@ -114,8 +115,14 @@ class generator {
         ];
         $DB->update_record('courseinfo', (object)[
             'id' => $instance->id,
-            'scanneddata' => \mod_courseinfo\manifest_storage::compress(json_encode($scan, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)),
-            'volumebreakdown' => \mod_courseinfo\manifest_storage::compress(json_encode($scan['volume'] ?? null, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)),
+            'scanneddata' => \mod_courseinfo\manifest_storage::compress(json_encode(
+                $scan,
+                JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+            )),
+            'volumebreakdown' => \mod_courseinfo\manifest_storage::compress(json_encode(
+                $scan['volume'] ?? null,
+                JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+            )),
             'timemodified' => time(),
         ]);
         $result = \local_aicoursebuilder\local\api_client::request_json(
@@ -125,7 +132,13 @@ class generator {
             20
         );
         if (empty($result['ok']) || empty($result['jobId'])) {
-            throw new \moodle_exception('generationfailed', 'local_aicoursebuilder', '', '', 'Course Information did not return a job id.');
+            throw new \moodle_exception(
+                'generationfailed',
+                'local_aicoursebuilder',
+                '',
+                '',
+                'Course Information did not return a job id.'
+            );
         }
         return clean_param((string)$result['jobId'], PARAM_ALPHANUMEXT);
     }
@@ -151,17 +164,24 @@ class generator {
             return ['status' => 'running', 'retryable' => false];
         }
         if (($poll['status'] ?? '') === 'error') {
-            return ['status' => 'failed', 'retryable' => (bool)preg_match('/timeout|timed out|providers exhausted|temporarily|overloaded|rate limit/i', (string)($poll['error'] ?? '')), 'error' => clean_param((string)($poll['error'] ?? 'Course Information generation failed.'), PARAM_TEXT)];
+            return ['status' => 'failed', 'retryable' => (bool)preg_match(
+                '/timeout|timed out|providers exhausted|temporarily|overloaded|rate limit/i',
+                (string)($poll['error'] ?? '')
+            ),
+                    'error' => clean_param((string)($poll['error'] ??
+                    'Course Information generation failed.'), PARAM_TEXT)];
         }
         $result = $poll['result'] ?? null;
         if (($poll['status'] ?? '') !== 'done' || !is_array($result) || empty($result['success']) || empty($result['html'])) {
-            return ['status' => 'failed', 'retryable' => false, 'error' => clean_param((string)($result['error'] ?? 'Course Information returned no generated content.'), PARAM_TEXT)];
+            return ['status' => 'failed', 'retryable' => false, 'error' => clean_param((string)($result['error'] ??
+                'Course Information returned no generated content.'), PARAM_TEXT)];
         }
         $scan = !empty($instance->scanneddata)
             ? json_decode(\mod_courseinfo\manifest_storage::decompress((string)$instance->scanneddata), true)
             : null;
         if (!is_array($scan)) {
-            return ['status' => 'failed', 'retryable' => false, 'error' => 'The native course scan was not saved before generation.'];
+            return ['status' => 'failed', 'retryable' => false, 'error' =>
+                'The native course scan was not saved before generation.'];
         }
         $structured = $result['structured'] ?? ($result['data'] ?? []);
         $html = (string)$result['html'];
@@ -175,8 +195,14 @@ class generator {
         $DB->update_record('courseinfo', (object)[
             'id' => $instance->id,
             'generatedhtml' => \mod_courseinfo\manifest_storage::compress($html),
-            'generatedjson' => \mod_courseinfo\manifest_storage::compress(json_encode($json, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)),
-            'volumebreakdown' => \mod_courseinfo\manifest_storage::compress(json_encode($scan['volume'] ?? null, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)),
+            'generatedjson' => \mod_courseinfo\manifest_storage::compress(json_encode(
+                $json,
+                JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+            )),
+            'volumebreakdown' => \mod_courseinfo\manifest_storage::compress(json_encode(
+                $scan['volume'] ?? null,
+                JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+            )),
             'lastgenerated' => time(),
             'timemodified' => time(),
         ]);

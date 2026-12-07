@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - http://moodle.org/.
 
 /**
  * AI Course Information plugin v1.0.48 version information.
@@ -98,7 +98,7 @@
  *     above the collapse so learners always see the headline; the full
  *     legalistic disclosure remains one click away for audit/print.
  *   FIX 7 — VISUAL TIGHTEN: Card accent bar reduced from 4px → 2px (also in
- * @media print). Icon hover softened: removed the 5° rotate, kept only
+ * the print media query). Icon hover softened: removed the 5° rotate, kept only
  *     the subtle 1.06 scale. Card hover shadow softened from 0 8px 22px
  *     rgba(0,0,0,0.13) to 0 4px 14px rgba(0,0,0,0.08).
  *   PHP CHANGES: None (no schema, no .php). System-prompt and CSS only.

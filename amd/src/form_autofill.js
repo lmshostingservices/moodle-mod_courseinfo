@@ -4,6 +4,10 @@ define([], function() {
     var debounceTimer = null;
     var apiUrl = '';
 
+    /**
+     *
+     * @param {*} apiurl
+     */
     function init(apiurl) {
         apiUrl = apiurl || 'https://lms-labs.com';
 
@@ -37,6 +41,12 @@ define([], function() {
         });
     }
 
+    /**
+     *
+     * @param {*} unitcodeField
+     * @param {*} unittitleField
+     * @param {*} nominalhoursField
+     */
     function injectLookupButton(unitcodeField, unittitleField, nominalhoursField) {
         var existingBtn = document.getElementById('btn-lookup-nominalhours');
         if (existingBtn) {
@@ -70,7 +80,9 @@ define([], function() {
             var code = unitcodeField.value.trim();
             if (!code) {
                 showLookupStatus(nominalhoursField, 'Enter a unit code first (e.g. CHCCCS031).');
-                setTimeout(function() { hideLookupStatus(nominalhoursField); }, 4000);
+                setTimeout(function() {
+                    hideLookupStatus(nominalhoursField);
+}, 4000);
                 return;
             }
             lookupNominalHours(code, unittitleField, nominalhoursField);
@@ -81,6 +93,12 @@ define([], function() {
         }
     }
 
+    /**
+     *
+     * @param {*} unitcode
+     * @param {*} titleField
+     * @param {*} hoursField
+     */
     function lookupNominalHours(unitcode, titleField, hoursField) {
         var code = unitcode.toUpperCase().replace(/\s+/g, '');
         var url = apiUrl + '/api/moodle/course-info/nominal-hours/' + encodeURIComponent(code);
@@ -110,20 +128,27 @@ define([], function() {
                         }
                         if (data.success && data.nominalHours) {
                             hoursField.value = data.nominalHours;
+                            // eslint-disable-next-line no-nested-ternary
                             var src = data.source === 'ncver' ? 'NCVER' : data.source === 'database' ? 'RTO Compliance' : 'NCVER';
                             showLookupStatus(hoursField, '\u2713 Found: ' + data.nominalHours + ' hours (' + src + ')');
-                            setTimeout(function() { hideLookupStatus(hoursField); }, 5000);
+                            setTimeout(function() {
+                                hideLookupStatus(hoursField);
+}, 5000);
                         } else {
                             var titleMsg = data.unitTitle ? ' (' + data.unitTitle + ')' : '';
                             showLookupStatus(hoursField, 'No NCVER hours found for ' + code + titleMsg + '. Enter manually.');
-                            setTimeout(function() { hideLookupStatus(hoursField); }, 6000);
+                            setTimeout(function() {
+                                hideLookupStatus(hoursField);
+}, 6000);
                         }
                     } catch (e) {
                         hideLookupStatus(hoursField);
                     }
                 } else {
                     showLookupStatus(hoursField, 'Lookup failed. Enter hours manually.');
-                    setTimeout(function() { hideLookupStatus(hoursField); }, 5000);
+                    setTimeout(function() {
+                        hideLookupStatus(hoursField);
+}, 5000);
                 }
             }
         };
@@ -133,11 +158,18 @@ define([], function() {
                 btn.textContent = 'Lookup NCVER Hours';
             }
             showLookupStatus(hoursField, 'Lookup timed out. Enter hours manually.');
-            setTimeout(function() { hideLookupStatus(hoursField); }, 5000);
+            setTimeout(function() {
+                hideLookupStatus(hoursField);
+}, 5000);
         };
         xhr.send();
     }
 
+    /**
+     *
+     * @param {*} field
+     * @param {*} msg
+     */
     function showLookupStatus(field, msg) {
         var statusId = 'nominalhours-lookup-status';
         var el = document.getElementById(statusId);
@@ -168,6 +200,11 @@ define([], function() {
         el.style.display = 'inline-block';
     }
 
+    /**
+     *
+     * @param {*} field
+     */
+    // eslint-disable-next-line no-unused-vars
     function hideLookupStatus(field) {
         var el = document.getElementById('nominalhours-lookup-status');
         if (el) {
@@ -178,4 +215,4 @@ define([], function() {
     return {
         init: init
     };
-});
+            });

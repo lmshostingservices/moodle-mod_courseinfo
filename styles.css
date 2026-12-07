@@ -12,28 +12,28 @@
    --ci-surface / --ci-border via applyThemeCssVars() from Moodle's
    brandcolor so the plugin always matches the site theme.              */
 #courseinfo-app {
-    --ci-radius-sm:       6px;
-    --ci-radius:          12px;
-    --ci-radius-lg:       16px;
-    --ci-shadow-xs:       0 1px 2px rgba(0,0,0,0.06);
-    --ci-shadow-sm:       0 2px 6px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --ci-shadow:          0 4px 16px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.04);
-    --ci-shadow-hover:    0 8px 24px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.05);
-    --ci-transition:      0.2s ease;
-    --ci-border-default:  #e2eaf6;
-    --ci-text-primary:    #1e293b;
-    --ci-text-secondary:  #475569;
-    --ci-text-tertiary:   #94a3b8;
+    --ci-radius-sm: 6px;
+    --ci-radius: 12px;
+    --ci-radius-lg: 16px;
+    --ci-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --ci-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --ci-shadow: 0 4px 16px rgba(0, 0, 0, 0.09), 0 1px 4px rgba(0, 0, 0, 0.04);
+    --ci-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --ci-transition: 0.2s ease;
+    --ci-border-default: #e2eaf6;
+    --ci-text-primary: #1e293b;
+    --ci-text-secondary: #475569;
+    --ci-text-tertiary: #94a3b8;
 
     /* ── ONE TYPOGRAPHIC SCALE — px only, no em compounding ─────────── */
-    --ci-fs-label:        11px;   /* uppercase tags, badges, eyebrow labels */
-    --ci-fs-caption:      12px;   /* table headers, fine print */
-    --ci-fs-body:         13.5px; /* default paragraph and list text       */
-    --ci-fs-h3:           15px;   /* sub-headings inside a card            */
-    --ci-fs-h2:           17px;   /* section card heading                  */
-    --ci-fs-metric:       16px;   /* numeric value in stat tile            */
-    --ci-lh-body:         1.65;
-    --ci-lh-tight:        1.3;
+    --ci-fs-label: 11px;   /* uppercase tags, badges, eyebrow labels */
+    --ci-fs-caption: 12px;   /* table headers, fine print */
+    --ci-fs-body: 13.5px; /* default paragraph and list text       */
+    --ci-fs-h3: 15px;   /* sub-headings inside a card            */
+    --ci-fs-h2: 17px;   /* section card heading                  */
+    --ci-fs-metric: 16px;   /* numeric value in stat tile            */
+    --ci-lh-body: 1.65;
+    --ci-lh-tight: 1.3;
 
     max-width: 100%;
     width: 100%;
@@ -44,32 +44,49 @@
    (BUG-CI-MAXWIDTH / BUG-CI-BOXWIDTH / BUG-CI-BANNERWIDTH)
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-generated {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     max-width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-sizing: border-box !important;
 }
 
 #courseinfo-generated > div:first-child {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     max-width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-left: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-right: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-sizing: border-box !important;
 }
 
 #courseinfo-generated > div {
+    /* stylelint-disable-next-line declaration-no-important */
     margin-left: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-right: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     max-width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-sizing: border-box !important;
 }
 
 #courseinfo-generated .ci-header,
 #courseinfo-content .ci-header {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     max-width: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-left: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-right: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-sizing: border-box !important;
 }
 
@@ -86,6 +103,7 @@
 
 #courseinfo-content *:not(i),
 #courseinfo-generated *:not(i) {
+    /* stylelint-disable-next-line declaration-no-important */
     font-family: inherit !important;
 }
 
@@ -97,14 +115,23 @@
 #courseinfo-content i[class*="fa-"],
 #courseinfo-generated .fa,
 #courseinfo-generated i[class*="fa-"] {
+    /* stylelint-disable-next-line declaration-no-important */
     font-family: FontAwesome, "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-style: normal !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 900 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-variant: normal !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-transform: none !important;
+    /* stylelint-disable-next-line csstree/validator, declaration-no-important */
     speak: never !important;
+    /* stylelint-disable-next-line declaration-no-important */
     -webkit-font-smoothing: antialiased !important;
+    /* stylelint-disable-next-line declaration-no-important */
     -moz-osx-font-smoothing: grayscale !important;
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-block !important;
 }
 
@@ -113,9 +140,13 @@
    that init cards at opacity:0. Scripts injected via innerHTML never run.
    This rule guarantees content is always visible.                       */
 #courseinfo-generated .ci-reveal {
+    /* stylelint-disable-next-line declaration-no-important */
     opacity: 1 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     animation: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transform: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     visibility: visible !important;
 }
 
@@ -132,7 +163,7 @@
     background: #fff;
     border: 1px solid var(--ci-border, var(--ci-border-default));
     border-radius: var(--ci-radius, 12px);
-    box-shadow: var(--ci-shadow-xs, 0 1px 2px rgba(0,0,0,0.06));
+    box-shadow: var(--ci-shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
     margin-bottom: 20px;
 }
 
@@ -144,13 +175,19 @@
 }
 
 #courseinfo-toolbar .btn {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius-sm, 6px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-body, 13.5px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 500 !important;
     letter-spacing: 0.01em;
-    transition: box-shadow var(--ci-transition, 0.2s ease),
-                transform var(--ci-transition, 0.2s ease),
-                background var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-disable declaration-no-important */
+    transition:
+        box-shadow var(--ci-transition, 0.2s ease),
+        transform var(--ci-transition, 0.2s ease),
+        background var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-enable declaration-no-important */
 }
 
 #courseinfo-toolbar .btn:active {
@@ -158,8 +195,11 @@
 }
 
 #courseinfo-toolbar .badge {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius-sm, 6px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-caption, 12px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 600 !important;
     letter-spacing: 0.02em;
     line-height: 1.4;
@@ -170,22 +210,36 @@
    STATUS BAR
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-status {
+    /* stylelint-disable-next-line declaration-no-important */
     display: flex !important;
     align-items: center;
     gap: 10px;
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 13px 18px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--ci-surface, #eef4ff) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius, 12px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-body, 13.5px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-primary, #1e293b) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 16px !important;
     animation: ci-status-in 0.22s ease;
 }
 
 @keyframes ci-status-in {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -198,17 +252,30 @@
 #courseinfo-custom-boxes .ci-custom-box,
 #courseinfo-volume .ci-card,
 #courseinfo-scan-results .ci-card {
+    /* stylelint-disable-next-line declaration-no-important */
     background: #fff !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-top: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-right: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-left: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius, 12px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-shadow: var(--ci-shadow-sm) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 14px !important;
-    transition: box-shadow var(--ci-transition, 0.2s ease),
-                transform var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-disable declaration-no-important */
+    transition:
+        box-shadow var(--ci-transition, 0.2s ease),
+        transform var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-enable declaration-no-important */
+    /* stylelint-disable-next-line declaration-no-important */
     overflow: hidden !important;
 }
 
@@ -219,7 +286,9 @@
 #courseinfo-custom-boxes .ci-custom-box:hover,
 #courseinfo-volume .ci-card:hover,
 #courseinfo-scan-results .ci-card:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     box-shadow: var(--ci-shadow-hover) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transform: translateY(-2px) !important;
 }
 
@@ -228,6 +297,7 @@
 /* Retroactively applied to all existing generated content.              */
 #courseinfo-content .ci-card,
 #courseinfo-generated .ci-card {
+    /* stylelint-disable-next-line declaration-no-important */
     border-left: 2px solid var(--ci-primary, #1a73e8) !important;
 }
 
@@ -238,20 +308,34 @@
 #courseinfo-scan-results .ci-icon,
 #courseinfo-volume .ci-icon,
 #courseinfo-custom-boxes .ci-icon {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 40px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     height: 40px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     min-width: 40px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 50% !important;
-    background: linear-gradient(135deg,
-        var(--ci-primary, #1a73e8) 0%,
-        color-mix(in srgb, var(--ci-primary, #1a73e8) 70%, #000) 100%
-    ) !important;
+    /* stylelint-disable declaration-no-important */
+    background:
+        linear-gradient(
+            135deg,
+            var(--ci-primary, #1a73e8) 0%,
+            color-mix(in srgb, var(--ci-primary, #1a73e8) 70%, #000) 100%
+        ) !important;
+    /* stylelint-enable declaration-no-important */
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-flex !important;
+    /* stylelint-disable-next-line declaration-no-important */
     align-items: center !important;
+    /* stylelint-disable-next-line declaration-no-important */
     justify-content: center !important;
+    /* stylelint-disable-next-line declaration-no-important */
     flex-shrink: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transition: transform 0.3s ease !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
 /* Force icon colour to white when inside the gradient circle           */
@@ -259,21 +343,26 @@
 #courseinfo-content .ci-icon i,
 #courseinfo-generated .ci-icon .fa,
 #courseinfo-generated .ci-icon i {
+    /* stylelint-disable-next-line declaration-no-important */
     color: #fff !important;
 }
 
 /* Subtle scale on card hover (v1.0.47: removed rotate for calmer interaction) */
 #courseinfo-content .ci-card:hover .ci-icon,
 #courseinfo-generated .ci-card:hover .ci-icon {
+    /* stylelint-disable-next-line declaration-no-important */
     transform: scale(1.06) !important;
 }
 
 /* ── Hero banner (.ci-header) ────────────────────────────────────────── */
 #courseinfo-content .ci-header,
 #courseinfo-generated .ci-header {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius, 12px) !important;
     overflow: hidden;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 14px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     position: relative !important;
 }
 
@@ -283,7 +372,9 @@
 #courseinfo-generated .ci-header h1,
 #courseinfo-generated .ci-header h2,
 #courseinfo-generated .ci-header h3 {
+    /* stylelint-disable-next-line declaration-no-important */
     color: #fff !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: none !important;
 }
 
@@ -296,12 +387,19 @@
 #courseinfo-scan-results .ci-card h3,
 #courseinfo-volume .ci-card h2,
 #courseinfo-volume .ci-card h3 {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-primary, #1e293b) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-top: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-h2, 17px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: -0.01em !important;
 }
 
@@ -314,13 +412,21 @@
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-content h2,
 #courseinfo-generated h2 {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-primary, var(--primary, #1a73e8)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     padding-bottom: 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-top: 24px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-h2, 17px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: -0.01em !important;
 }
 
@@ -328,23 +434,36 @@
 #courseinfo-content h4,
 #courseinfo-generated h3,
 #courseinfo-generated h4 {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-primary, #1e293b) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-top: 16px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-h3, 15px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 600 !important;
 }
 
 /* Section label above card heading — small tracked uppercase */
 #courseinfo-content .ci-section-label,
 #courseinfo-generated .ci-section-label {
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-label, 11px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: 0.1em !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-transform: uppercase !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-primary, #1a73e8) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 2px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     display: block !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
 }
 
@@ -355,13 +474,17 @@
 #courseinfo-generated p,
 #courseinfo-generated li,
 #courseinfo-generated span:not(.ci-stat-value):not(.ci-stat-label):not(.ci-section-label):not(.ci-time-pill):not(.ci-badge):not(.badge) {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-secondary, #475569) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-body, 13.5px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-body, 1.65) !important;
 }
 
 #courseinfo-content p,
 #courseinfo-generated p {
+    /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 8px !important;
 }
 
@@ -370,9 +493,13 @@
 #courseinfo-content .ci-header h2,
 #courseinfo-generated .ci-header h1,
 #courseinfo-generated .ci-header h2 {
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: 22px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 800 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: -0.02em !important;
 }
 
@@ -382,23 +509,32 @@
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-generated .ci-stat-tile,
 #courseinfo-content .ci-stat-tile {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 10px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     background: #fff !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transition: box-shadow 0.2s ease, transform 0.2s ease !important;
 }
 
 #courseinfo-generated .ci-stat-tile:hover,
 #courseinfo-content .ci-stat-tile:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.09) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transform: translateY(-1px) !important;
 }
 
 /* Stat tile icon circles — match card icon system */
 #courseinfo-generated .ci-stat-tile .ci-icon,
 #courseinfo-content .ci-stat-tile .ci-icon {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 32px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     height: 32px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     min-width: 32px !important;
 }
 
@@ -417,25 +553,40 @@
 /* Stat label — pinned to visual position 1 (top) */
 #courseinfo-generated .ci-stat-label,
 #courseinfo-content .ci-stat-label {
+    /* stylelint-disable-next-line declaration-no-important */
     order: 1 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-label, 11px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-transform: uppercase !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: 0.07em !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-tertiary, #94a3b8) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-top: 0 !important;
 }
 
 /* Stat value — pinned to visual position 2 (bottom), prominent number */
 #courseinfo-generated .ci-stat-value,
 #courseinfo-content .ci-stat-value {
+    /* stylelint-disable-next-line declaration-no-important */
     order: 2 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-metric, 16px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 800 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-primary, #1e293b) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: -0.01em !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-top: 2px !important;
 }
 
@@ -445,9 +596,13 @@
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-content table,
 #courseinfo-generated table {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 100% !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-collapse: collapse !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin: 12px 0 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-color: var(--ci-border, var(--ci-border-default)) !important;
 }
 
@@ -455,80 +610,117 @@
 #courseinfo-content table th,
 #courseinfo-generated table td,
 #courseinfo-generated table th {
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 10px 14px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-align: left !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     vertical-align: middle !important;
 }
 
 #courseinfo-content table th,
 #courseinfo-generated table th {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--ci-surface, #f4f7fb) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-caption, 12px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-text-primary, #1e293b) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: 0.06em !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-transform: uppercase !important;
 }
 
 #courseinfo-content table tbody tr:last-child td,
 #courseinfo-generated table tbody tr:last-child td {
+    /* stylelint-disable-next-line declaration-no-important */
     border-bottom: none !important;
 }
 
 #courseinfo-content table tbody tr:hover td,
 #courseinfo-generated table tbody tr:hover td {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--ci-hover, #f7faff) !important;
 }
 
 #courseinfo-content [style*="#e2e8f0"],
 #courseinfo-generated [style*="#e2e8f0"] {
+    /* stylelint-disable-next-line declaration-no-important */
     border-color: var(--ci-border, var(--ci-border-default)) !important;
 }
 
 #courseinfo-content [style*="#f8faff"],
 #courseinfo-generated [style*="#f8faff"] {
+    /* stylelint-disable-next-line declaration-no-important */
     background-color: var(--ci-surface, #f4f7fb) !important;
 }
 
 /* ── Step tables ──────────────────────────────────────────────────────── */
 #courseinfo-content .ci-step-table td:first-child,
 #courseinfo-generated .ci-step-table td:first-child {
+    /* stylelint-disable-next-line declaration-no-important */
     vertical-align: middle !important;
+    /* stylelint-disable-next-line declaration-no-important */
     text-align: center !important;
 }
 
 #courseinfo-content .ci-step-table td:first-child > *,
 #courseinfo-generated .ci-step-table td:first-child > * {
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-flex !important;
+    /* stylelint-disable-next-line declaration-no-important */
     align-items: center !important;
+    /* stylelint-disable-next-line declaration-no-important */
     justify-content: center !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: 1 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     vertical-align: middle !important;
 }
 
 /* Step number circles — bold and prominent */
 #courseinfo-content .ci-step-circle,
 #courseinfo-generated .ci-step-circle {
+    /* stylelint-disable-next-line declaration-no-important */
     width: 28px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     height: 28px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 50% !important;
-    background: linear-gradient(135deg,
-        var(--ci-primary, #1a73e8) 0%,
-        color-mix(in srgb, var(--ci-primary, #1a73e8) 75%, #000) 100%
-    ) !important;
+    /* stylelint-disable declaration-no-important */
+    background:
+        linear-gradient(
+            135deg,
+            var(--ci-primary, #1a73e8) 0%,
+            color-mix(in srgb, var(--ci-primary, #1a73e8) 75%, #000) 100%
+        ) !important;
+    /* stylelint-enable declaration-no-important */
+    /* stylelint-disable-next-line declaration-no-important */
     color: #fff !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 800 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-body, 13.5px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: 1 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-flex !important;
+    /* stylelint-disable-next-line declaration-no-important */
     align-items: center !important;
+    /* stylelint-disable-next-line declaration-no-important */
     justify-content: center !important;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
 }
 
 #courseinfo-content .ci-step-table tr.ci-tr-hover:hover,
 #courseinfo-generated .ci-step-table tr.ci-tr-hover:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background-color: var(--ci-hover, #f7faff) !important;
 }
 
@@ -553,15 +745,25 @@
 /* ── Time pills — consistent styling ────────────────────────────────── */
 #courseinfo-content .ci-time-pill,
 #courseinfo-generated .ci-time-pill {
-    background: rgba(0,0,0,0.06) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    background: rgba(0, 0, 0, 0.06) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-primary, #1a73e8) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 3px 10px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 20px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-caption, 12px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     white-space: nowrap !important;
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-block !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: 0.01em !important;
 }
 
@@ -571,54 +773,78 @@
 #courseinfo-generated [style*="fffef0"],
 #courseinfo-content [style*="fffdf0"],
 #courseinfo-content [style*="fffef0"] {
+    /* stylelint-disable-next-line declaration-no-important */
     background: linear-gradient(135deg, #fffdf0 0%, #fff9e0 100%) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 2px solid #d4a820 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 10px !important;
-    box-shadow: 0 2px 12px rgba(212,168,32,0.12) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    box-shadow: 0 2px 12px rgba(212, 168, 32, 0.12) !important;
 }
 
 /* ── Consumer Rights Notice — amber glassmorphism card ───────────────── */
 /* Retroactively enrich the amber card styling                           */
 #courseinfo-generated [style*="fffef0"][style*="d4a017"],
 #courseinfo-content [style*="fffef0"][style*="d4a017"] {
+    /* stylelint-disable-next-line declaration-no-important */
     background: linear-gradient(135deg, #fffdf5 0%, #fff8e1 100%) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 1px solid #e8c440 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 10px !important;
 }
 
 /* ── Support grid cards — subtle icon-colour top bar ────────────────── */
 #courseinfo-generated .ci-support-card,
 #courseinfo-content .ci-support-card {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 8px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border: 1px solid var(--ci-border, var(--ci-border-default)) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--ci-surface, #f4f7fb) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 14px !important;
 }
 
 #courseinfo-generated .ci-support-card:hover,
 #courseinfo-content .ci-support-card:hover {
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     transform: translateY(-1px) !important;
 }
 
 /* ── Activity type badge pills ───────────────────────────────────────── */
 #courseinfo-content .ci-badge,
 #courseinfo-generated .ci-badge {
+    /* stylelint-disable-next-line declaration-no-important */
     font-size: var(--ci-fs-label, 11px) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     line-height: var(--ci-lh-tight, 1.3) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     font-weight: 700 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 2px 9px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: 20px !important;
+    /* stylelint-disable-next-line declaration-no-important */
     letter-spacing: 0.02em !important;
+    /* stylelint-disable-next-line declaration-no-important */
     vertical-align: middle !important;
+    /* stylelint-disable-next-line declaration-no-important */
     display: inline-block !important;
 }
 
 /* ── Course outcomes checklist icons ─────────────────────────────────── */
 #courseinfo-content li .fa-check,
 #courseinfo-generated li .fa-check {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--ci-primary, #1a73e8) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-right: 8px !important;
 }
 
@@ -634,8 +860,9 @@
    (BUG-CI-BOXCSS)
    ═══════════════════════════════════════════════════════════════════════ */
 #courseinfo-custom-boxes .ci-custom-box {
-    transition: box-shadow var(--ci-transition, 0.2s ease),
-                transform var(--ci-transition, 0.2s ease);
+    transition:
+        box-shadow var(--ci-transition, 0.2s ease),
+        transform var(--ci-transition, 0.2s ease);
 }
 
 .ci-box-controls {
@@ -655,8 +882,12 @@
 }
 
 @keyframes ci-modal-backdrop-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 #ci-box-modal-inner {
@@ -664,18 +895,30 @@
 }
 
 @keyframes ci-modal-slide-in {
-    from { transform: translateY(-20px); opacity: 0; }
-    to   { transform: translateY(0);     opacity: 1; }
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 #ci-icon-picker button {
+    /* stylelint-disable-next-line declaration-no-important */
     border-radius: var(--ci-radius-sm, 6px) !important;
-    transition: background var(--ci-transition, 0.2s ease),
-                border-color var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-disable declaration-no-important */
+    transition:
+        background var(--ci-transition, 0.2s ease),
+        border-color var(--ci-transition, 0.2s ease) !important;
+    /* stylelint-enable declaration-no-important */
 }
 
 #ci-icon-picker button:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     border-color: #c0c8d8 !important;
+    /* stylelint-disable-next-line declaration-no-important */
     background: #eef3fa !important;
 }
 
@@ -698,6 +941,7 @@
     #page-footer,
     nav,
     .drawer {
+        /* stylelint-disable-next-line declaration-no-important */
         display: none !important;
     }
 
@@ -718,14 +962,18 @@
     #courseinfo-custom-boxes .ci-card:hover,
     #courseinfo-volume .ci-card:hover,
     #courseinfo-scan-results .ci-card:hover {
+        /* stylelint-disable-next-line declaration-no-important */
         box-shadow: none !important;
+        /* stylelint-disable-next-line declaration-no-important */
         transform: none !important;
     }
 
     /* Flatten gradient circles for print */
     #courseinfo-content .ci-icon,
     #courseinfo-generated .ci-icon {
+        /* stylelint-disable-next-line declaration-no-important */
         background: #e2e8f0 !important;
+        /* stylelint-disable-next-line declaration-no-important */
         box-shadow: none !important;
     }
 
@@ -733,14 +981,18 @@
     #courseinfo-content .ci-icon i,
     #courseinfo-generated .ci-icon .fa,
     #courseinfo-generated .ci-icon i {
+        /* stylelint-disable-next-line declaration-no-important */
         color: #475569 !important;
     }
 
     /* Keep accent bars in print */
     #courseinfo-content .ci-card,
     #courseinfo-generated .ci-card {
+        /* stylelint-disable-next-line declaration-no-important */
         box-shadow: none !important;
+        /* stylelint-disable-next-line declaration-no-important */
         transform: none !important;
+        /* stylelint-disable-next-line declaration-no-important */
         border-left-width: 2px !important;
     }
 }

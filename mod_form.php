@@ -19,7 +19,7 @@
  *
  * @package    mod_courseinfo
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -61,7 +61,8 @@ class mod_courseinfo_mod_form extends moodleform_mod {
         $mform->setDefault('framework', 'vet');
         $mform->addHelpButton('framework', 'framework', 'courseinfo');
         $mform->addElement('hidden', 'frameworkdata', '');
-        $mform->setType('frameworkdata', PARAM_RAW); // pipeline-ignore: PARAM_RAW — preserve hidden framework JSON; decoded and validated before use.
+        // Preserve hidden framework JSON; decoded and validated before use.
+        $mform->setType('frameworkdata', PARAM_RAW); // Pipeline-ignore: PARAM_RAW see above.
 
         $frameworkfields = [
             'au_curriculum' => [
@@ -100,17 +101,32 @@ class mod_courseinfo_mod_form extends moodleform_mod {
             }
         }
         for ($level = 1; $level <= 4; $level++) {
-            $mform->addElement('text', 'fw_customlabel' . $level, get_string('customlevellabel', 'courseinfo', $level), ['size' => '30']);
+            $mform->addElement(
+                'text',
+                'fw_customlabel' . $level,
+                get_string('customlevellabel', 'courseinfo', $level),
+                ['size' => '30']
+            );
             $mform->setType('fw_customlabel' . $level, PARAM_TEXT);
             $mform->hideIf('fw_customlabel' . $level, 'framework', 'neq', 'custom');
-            $mform->addElement('text', 'fw_customvalue' . $level, get_string('customlevelvalue', 'courseinfo', $level), ['size' => '64']);
+            $mform->addElement(
+                'text',
+                'fw_customvalue' . $level,
+                get_string('customlevelvalue', 'courseinfo', $level),
+                ['size' => '64']
+            );
             $mform->setType('fw_customvalue' . $level, PARAM_TEXT);
             $mform->hideIf('fw_customvalue' . $level, 'framework', 'neq', 'custom');
         }
 
         $mform->addElement('header', 'unitofcompetency', get_string('courseinfofieldset', 'courseinfo'));
 
-        $mform->addElement('advcheckbox', 'enablevol', get_string('enablevol', 'courseinfo'), get_string('enablevol_desc', 'courseinfo'));
+        $mform->addElement(
+            'advcheckbox',
+            'enablevol',
+            get_string('enablevol', 'courseinfo'),
+            get_string('enablevol_desc', 'courseinfo')
+        );
         $mform->setDefault('enablevol', 0);
         $mform->addHelpButton('enablevol', 'enablevol', 'courseinfo');
         $mform->hideIf('enablevol', 'framework', 'neq', 'vet');
@@ -134,7 +150,12 @@ class mod_courseinfo_mod_form extends moodleform_mod {
         $mform->hideIf('nominalhours', 'enablevol', 'notchecked');
         $mform->hideIf('nominalhours', 'framework', 'neq', 'vet');
 
-        $mform->addElement('advcheckbox', 'enableasqa', get_string('enableasqa', 'courseinfo'), get_string('enableasqa_desc', 'courseinfo'));
+        $mform->addElement(
+            'advcheckbox',
+            'enableasqa',
+            get_string('enableasqa', 'courseinfo'),
+            get_string('enableasqa_desc', 'courseinfo')
+        );
         $mform->setDefault('enableasqa', 1);
         $mform->addHelpButton('enableasqa', 'enableasqa', 'courseinfo');
         $mform->hideIf('enableasqa', 'framework', 'neq', 'vet');
@@ -149,11 +170,11 @@ class mod_courseinfo_mod_form extends moodleform_mod {
     /**
      * Data preprocessing.
      */
-    public function data_preprocessing(&$default_values) {
-        $default_values['framework'] = $default_values['framework'] ?? 'vet';
+    public function data_preprocessing(&$defaultvalues) {
+        $defaultvalues['framework'] = $defaultvalues['framework'] ?? 'vet';
         $frameworkdata = [];
-        if (!empty($default_values['frameworkdata'])) {
-            $decoded = json_decode($default_values['frameworkdata'], true);
+        if (!empty($defaultvalues['frameworkdata'])) {
+            $decoded = json_decode($defaultvalues['frameworkdata'], true);
             if (is_array($decoded)) {
                 $frameworkdata = $decoded;
             }
@@ -164,16 +185,16 @@ class mod_courseinfo_mod_form extends moodleform_mod {
             'course', 'courselearningoutcome', 'creditpoints', 'graduateattributes', 'program',
             'requirement', 'role', 'policyreference'] as $key
         ) {
-            $default_values['fw_' . $key] = $frameworkdata[$key] ?? '';
+            $defaultvalues['fw_' . $key] = $frameworkdata[$key] ?? '';
         }
         $customlevels = $frameworkdata['customLevels'] ?? [];
         for ($level = 1; $level <= 4; $level++) {
             $custom = $customlevels[$level - 1] ?? [];
-            $default_values['fw_customlabel' . $level] = $custom['label'] ?? '';
-            $default_values['fw_customvalue' . $level] = $custom['value'] ?? '';
+            $defaultvalues['fw_customlabel' . $level] = $custom['label'] ?? '';
+            $defaultvalues['fw_customvalue' . $level] = $custom['value'] ?? '';
         }
-        if (!empty($default_values['unitcode']) && empty($default_values['nominalhours'])) {
-            $default_values['nominalhours'] = $this->lookup_nominal_hours($default_values['unitcode']);
+        if (!empty($defaultvalues['unitcode']) && empty($defaultvalues['nominalhours'])) {
+            $defaultvalues['nominalhours'] = $this->lookup_nominal_hours($defaultvalues['unitcode']);
         }
     }
 
@@ -190,7 +211,8 @@ class mod_courseinfo_mod_form extends moodleform_mod {
                 }
             }
         } catch (\Exception $e) {
-            // rtocompliance not installed — ignore.
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
+            // Rtocompliance not installed — ignore.
         }
         return 0;
     }
@@ -209,7 +231,8 @@ class mod_courseinfo_mod_form extends moodleform_mod {
                 }
             }
         } catch (\Exception $e) {
-            // local_aiconfig not installed — use default.
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
+            // Local_aiconfig not installed — use default.
         }
         return $apiurl;
     }

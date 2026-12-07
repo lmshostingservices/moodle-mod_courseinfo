@@ -19,21 +19,22 @@
  *
  * @package    mod_courseinfo
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace mod_courseinfo;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Volume calculator.
  */
 class volume_calculator {
+    /** @var string Nominalhours. */
     protected $nominalhours;
+    /** @var string Activities. */
     protected $activities;
 
-    protected static $type_categories = [
+    /** @var array Map of activity type to category key. */
+    protected static $typecategories = [
         'contentcreator'      => 'contentcreator',
         'aiactivities'        => 'aiactivities',
         'essaymaker'          => 'essaymaker',
@@ -47,13 +48,14 @@ class volume_calculator {
         'other'               => 'other',
     ];
 
-    /* Canonical display order for all category keys. */
-    protected static $category_order = [
+    /** @var array Canonical display order for all category keys. */
+    protected static $categoryorder = [
         'contentcreator', 'aiactivities', 'essaymaker',
         'knowledgecheck', 'assignment', 'practicalassessment', 'other',
     ];
 
-    protected static $category_labels = [
+    /** @var array Display labels for each category key. */
+    protected static $categorylabels = [
         'contentcreator'      => 'AI Content Creator',
         'aiactivities'        => 'AI Learning Activities',
         'essaymaker'          => 'AI Essay Maker',
@@ -78,9 +80,9 @@ class volume_calculator {
 
         /* ── Initialise flat breakdown (global category totals) ──────────── */
         $breakdown = [];
-        foreach (self::$category_order as $cat) {
+        foreach (self::$categoryorder as $cat) {
             $breakdown[$cat] = [
-                'label'   => self::$category_labels[$cat],
+                'label'   => self::$categorylabels[$cat],
                 'minutes' => 0,
                 'hours'   => 0,
                 'count'   => 0,
@@ -94,7 +96,7 @@ class volume_calculator {
 
         foreach ($this->activities as $activity) {
             $type     = $activity['type'] ?? 'other';
-            $category = self::$type_categories[$type] ?? 'other';
+            $category = self::$typecategories[$type] ?? 'other';
             $minutes  = (int)($activity['estimated_minutes'] ?? 15);
             $snum     = (int)($activity['section_num'] ?? 0);
             $sname    = $activity['section_name'] ?? 'General';
@@ -114,9 +116,9 @@ class volume_calculator {
                     'categories'    => [],
                 ];
                 /* Pre-populate categories in canonical order so JSON preserves it */
-                foreach (self::$category_order as $cat) {
+                foreach (self::$categoryorder as $cat) {
                     $sectiondata[$snum]['categories'][$cat] = [
-                        'label'   => self::$category_labels[$cat],
+                        'label'   => self::$categorylabels[$cat],
                         'minutes' => 0,
                         'hours'   => 0,
                         'count'   => 0,
@@ -135,7 +137,7 @@ class volume_calculator {
         }
         unset($data);
 
-        ksort($sectiondata); // chronological order by section number
+        ksort($sectiondata); // Chronological order by section number.
         foreach ($sectiondata as &$sec) {
             $sec['total_hours'] = round($sec['total_minutes'] / 60, 1);
             foreach ($sec['categories'] as &$cat) {
@@ -159,8 +161,8 @@ class volume_calculator {
             'total_hours'        => $totalhours,
             'compliant'          => $totalminutes >= $nominalminutes,
             'gap_hours'          => max(0, $gap),
-            'breakdown'          => $breakdown, // flat totals (kept for backward compat)
-            'sections_breakdown' => $sectionsbreakdown, // per-section, per-category (v1.0.19+)
+            'breakdown'          => $breakdown, // Flat totals (kept for backward compat).
+            'sections_breakdown' => $sectionsbreakdown, // Per-section, per-category (v1.0.19+).
             'activities'         => $this->activities,
         ];
     }
@@ -195,7 +197,8 @@ class volume_calculator {
                 }
             }
         } catch (\Exception $e) {
-            // rtocompliance not installed.
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
+            // Rtocompliance not installed.
         }
         return null;
     }

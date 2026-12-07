@@ -19,18 +19,18 @@
  *
  * @package    mod_courseinfo
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace mod_courseinfo;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Scanner.
  */
 class scanner {
+    /** @var string Courseid. */
     protected $courseid;
+    /** @var string Course. */
     protected $course;
 
     /**
@@ -203,7 +203,7 @@ class scanner {
         $base['type'] = 'aiactivities';
         $base['description'] = 'Interactive practice activities';
 
-        // activitiesjson stores a direct JSON array of activity objects.
+        // Activitiesjson stores a direct JSON array of activity objects.
         // Fall back to activitycount (the requested count) if content not yet generated.
         $scenariocount = 0;
         if (!empty($aa->activitiesjson)) {
@@ -518,7 +518,8 @@ class scanner {
                     $env['ai_tutor_enabled'] = true;
                 }
             } catch (\Exception $e) {
-                // format_aicourse not installed — leave ai_tutor_enabled as false
+                debugging($e->getMessage(), DEBUG_DEVELOPER);
+                // Format_aicourse not installed — leave ai_tutor_enabled as false.
             }
         }
 
@@ -536,7 +537,8 @@ class scanner {
                 }
             }
         } catch (\Exception $e) {
-            // blocks query failed
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
+            // Blocks query failed.
         }
 
         try {
@@ -549,10 +551,12 @@ class scanner {
                 $env['ai_support_installed'] = true;
             }
         } catch (\Exception $e) {
-            // system blocks query failed
+            debugging($e->getMessage(), DEBUG_DEVELOPER);
+            // System blocks query failed.
         }
 
-        $env['site_name'] = isset($SITE->fullname) ? $SITE->fullname : ($DB->get_field('course', 'fullname', ['id' => SITEID]) ?: '');
+        $env['site_name'] = isset($SITE->fullname) ? $SITE->fullname
+            : ($DB->get_field('course', 'fullname', ['id' => SITEID]) ?: '');
 
         $supportemail = get_config('moodle', 'supportemail');
         if (empty($supportemail)) {
