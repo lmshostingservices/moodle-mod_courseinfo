@@ -2,7 +2,7 @@
 
 ## [1.1.2] - 2026-12-07
 
-- Store release of the 1.1.1 fixes. 1.1.1 was tagged on GitHub but never reached the lms-labs.com store, so it is released again under a new number with no code change. Nothing to do after upgrading.
+- Store release of the 1.1.1 fixes. 1.1.1 was tagged on GitHub but never reached the lms-labs.com store, so it is released again under a new number. Also tidies the code so it passes Moodle's own plugin checks (code style, documentation and build files only; no change to how it works). Nothing to do after upgrading.
 
 ## [1.1.1] - 2026-12-07
 
