@@ -36,7 +36,7 @@ if ($id) {
     $course     = $DB->get_record('course', ['id' => $courseinfo->course], '*', MUST_EXIST);
     $cm         = get_coursemodule_from_instance('courseinfo', $courseinfo->id, $course->id, false, MUST_EXIST);
 } else {
-    print_error('missingparam');
+    throw new moodle_exception('missingparam', 'error', '', 'id');
 }
 
 require_login($course, true, $cm);

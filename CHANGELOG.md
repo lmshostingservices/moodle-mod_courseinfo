@@ -1,5 +1,10 @@
 # AI Course Information
 
+## [1.1.1] - 2026-12-07
+
+- Fixed: opening the activity page without an id gave a fatal error on Moodle 5.2 and 5.3, because Moodle removed the old print_error() function. It now shows Moodle's normal "missing parameter" message.
+- Supported Moodle versions now include 5.3. Nothing for site administrators to do.
+
 ## [1.1.0] - 2026-11-26
 
 - **Bring your own AI key.** When the site has an LMS Labs BYOK licence and AI Connect (local_aiconfig 1.1.0 or later) sets Text to Moodle AI or an own key, Course Information is written on the site's own AI. The prompts for every framework and the HTML clean-up are a port of the LMS Labs service, generated from its source and checked word for word against it. No credits are used, the credit confirmation is replaced by a short "your own AI" confirmation, and no Client Portal usage is recorded. If the provider fails, the teacher sees the reason and nothing falls back to credits.
