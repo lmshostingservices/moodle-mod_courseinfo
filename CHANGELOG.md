@@ -1,5 +1,11 @@
 # AI Course Information
 
+## [1.1.3] - 2026-12-09
+
+- Privacy: learner acknowledgements (who acknowledged, when, IP address and browser) are now declared, exported and deleted through Moodle's privacy tools. Before, the plugin wrongly said it stored no personal data. The course structure sent to LMS Labs to write the page is also declared.
+- Printing the course information no longer loads Font Awesome from an outside CDN; the print window reuses the site's own stylesheets.
+- Settings and messages now say LMS Labs instead of the old AI Grader name.
+
 ## [1.1.2] - 2026-12-07
 
 - Store release of the 1.1.1 fixes. 1.1.1 was tagged on GitHub but never reached the lms-labs.com store, so it is released again under a new number. Also tidies the code so it passes Moodle's own plugin checks (code style, documentation and build files only; no change to how it works). Nothing to do after upgrading.

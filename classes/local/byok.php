@@ -21,7 +21,7 @@ namespace mod_courseinfo\local;
  *
  * A port of the LMS Labs /api/moodle/course-info/generate service (and its /start + /api/jobs
  * pair): the same prompts for every framework, the same HTML clean-up and the same response,
- * run through the shared engine in AI Grader Central Config (local_aiconfig 1.1.0+). Course data
+ * run through the shared engine in LMS Labs Central Config (local_aiconfig 1.1.0+). Course data
  * goes from this site straight to the site's AI provider; nothing is sent to LMS Labs and no credits
  * are spent. The prompt templates are generated from the service source and checked word for word
  * against it.

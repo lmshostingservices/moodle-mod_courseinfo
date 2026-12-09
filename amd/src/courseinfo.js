@@ -2110,8 +2110,10 @@ define([], function() {
         }
         var pw = window.open('', '_blank');
         pw.document.write('<!DOCTYPE html><html><head><title>Course Information</title>');
-        pw.document.write('<link rel="stylesheet"' +
-            ' href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">');
+        // Reuse this page's own stylesheets (theme CSS includes Font Awesome), so nothing loads from a third-party CDN.
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(function(link) {
+            pw.document.write('<link rel="stylesheet" href="' + link.href + '">');
+        });
         // eslint-disable-next-line max-len
         pw.document.write('<style>body{font-family:system-ui,sans-serif;font-size:13px;color:#333;margin:20px;}.card-header{padding:14px 18px;background:#f5f7fa;border-bottom:1px solid #e0e0e0;}.ci-box-controls{display:none!important;}@media print{@page{margin:15mm;}body{margin:0;}}</style>');
         pw.document.write('</head><body>');

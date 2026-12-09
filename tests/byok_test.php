@@ -51,7 +51,7 @@ final class byok_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
         if (!class_exists('\local_aiconfig\byok\ai')) {
-            $this->markTestSkipped('AI Grader Central Config 1.1.0 or later is not installed.');
+            $this->markTestSkipped('LMS Labs Central Config 1.1.0 or later is not installed.');
         }
         $this->resetAfterTest();
         $pair = sodium_crypto_sign_keypair();
