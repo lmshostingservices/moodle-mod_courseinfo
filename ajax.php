@@ -425,7 +425,7 @@ try {
             $config = courseinfo_get_api_config();
             if (empty($config['siteid']) || empty($config['apikey'])) {
                 echo json_encode(['success' => false, 'error' => 'Plugin not configured: Missing Site ID or API' .
-                    ' Key. Go to Site admin > Plugins > AI Grader Central Config.']);
+                    ' Key. Go to Site admin > Plugins > LMS Labs Central Config.']);
                 break;
             }
             $creditsurl = rtrim($config['apiurl'], '/') . '/api/credits?' . http_build_query(

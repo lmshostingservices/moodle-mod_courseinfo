@@ -24,7 +24,7 @@
  *         Compressed: "gz:" + base64(gzencode(data, 6))
  *
  * @package    mod_courseinfo
- * @copyright  2025 AI Grader <support@lmshostingservices.com>
+ * @copyright  2025 LMS Labs <support@lmshostingservices.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

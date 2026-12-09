@@ -505,9 +505,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026120701;
+$plugin->version   = 2026120900;
 $plugin->requires  = 2022041900;
 $plugin->component = 'mod_courseinfo';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.1.2';
+$plugin->release   = '1.1.3';
 $plugin->supported = [400, 503]; // Moodle 4.0 to 5.3.
