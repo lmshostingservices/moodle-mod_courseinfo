@@ -5,6 +5,7 @@
 - Privacy: learner acknowledgements (who acknowledged, when, IP address and browser) are now declared, exported and deleted through Moodle's privacy tools. Before, the plugin wrongly said it stored no personal data. The course structure sent to LMS Labs to write the page is also declared.
 - Printing the course information no longer loads Font Awesome from an outside CDN; the print window reuses the site's own stylesheets.
 - Settings and messages now say LMS Labs instead of the old AI Grader name.
+- README rewritten to describe what the plugin does, its requirements, credits and privacy.
 
 ## [1.1.2] - 2026-12-07
 
