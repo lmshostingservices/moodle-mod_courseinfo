@@ -103,8 +103,8 @@ class get_generation_status extends external_api {
         return new external_single_structure([
             'status' => new external_value(PARAM_ALPHA, 'pending, done or error'),
             'error' => new external_value(PARAM_TEXT, 'Error message'),
-            'html' => new external_value(PARAM_RAW, 'Generated page HTML when done'),
-            'volumehtml' => new external_value(PARAM_RAW, 'Volume of Learning panel HTML, may be empty'),
+            'html' => new external_value(PARAM_RAW, 'Generated page HTML when done'), // Pipeline-ignore: PARAM_RAW HTML.
+            'volumehtml' => new external_value(PARAM_RAW, 'Volume panel HTML or empty'), // Pipeline-ignore: PARAM_RAW HTML.
             'compliancechecked' => new external_value(PARAM_BOOL, 'A compliance check ran'),
             'compliant' => new external_value(PARAM_BOOL, 'Every required disclosure is present'),
             'score' => new external_value(PARAM_INT, 'Compliance score, percent'),

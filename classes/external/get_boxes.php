@@ -66,7 +66,7 @@ class get_boxes extends external_api {
             'id' => new external_value(PARAM_ALPHANUMEXT, 'Box id'),
             'icon' => new external_value(PARAM_ALPHANUMEXT, 'Font Awesome icon class, e.g. fa-star'),
             'heading' => new external_value(PARAM_TEXT, 'Heading'),
-            'body' => new external_value(PARAM_RAW, 'Body HTML'),
+            'body' => new external_value(PARAM_RAW, 'Body HTML'), // Pipeline-ignore: PARAM_RAW HTML.
             'position' => new external_value(PARAM_INT, 'Sort order'),
         ]);
     }
