@@ -11,6 +11,7 @@ Changes made for the Moodle Plugins directory review (MMRT-383). Nothing to do a
 - All text on the page, in the editor and in messages can now be translated.
 - The credit check sends the LMS Labs key in the request body instead of the address.
 - Learners now see the banner colour the teacher picked.
+- Fixed: scanning a course with an assignment failed on sites with developer debugging on.
 - Requires Moodle 4.2 or later (supported: 4.2 to 5.3).
 
 ## [1.1.3] - 2026-12-09

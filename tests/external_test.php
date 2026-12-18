@@ -163,9 +163,12 @@ final class external_test extends \externallib_advanced_testcase {
         $bc = new \backup_controller(\backup::TYPE_1COURSE, $course->id, \backup::FORMAT_MOODLE, \backup::INTERACTIVE_NO,
             \backup::MODE_GENERAL, $USER->id);
         $bc->get_plan()->get_setting('users')->set_value(true);
-        $backupid = $bc->get_backupid();
         $bc->execute_plan();
+        $file = $bc->get_results()['backup_destination'];
         $bc->destroy();
+        $backupid = 'courseinfo_' . random_string(8);
+        $file->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'),
+            make_backup_temp_directory($backupid));
 
         $newcourseid = \restore_dbops::create_new_course('Restored', 'restored', $course->category);
         $rc = new \restore_controller($backupid, $newcourseid, \backup::INTERACTIVE_NO, \backup::MODE_GENERAL, $USER->id,

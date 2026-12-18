@@ -320,7 +320,11 @@ class scanner {
 
         $hassubmission   = false;
         $submissiontypes = [];
-        $plugins = $DB->get_records('assign_plugin_config', ['assignment' => $assign->id, 'name' => 'enabled', 'value' => '1']);
+        $plugins = $DB->get_records_select(
+            'assign_plugin_config',
+            'assignment = :assignment AND name = :name AND ' . $DB->sql_compare_text('value', 10) . ' = :value',
+            ['assignment' => $assign->id, 'name' => 'enabled', 'value' => '1']
+        );
         foreach ($plugins as $plugin) {
             if ($plugin->subtype === 'assignsubmission') {
                 $hassubmission     = true;
@@ -330,8 +334,10 @@ class scanner {
 
         $isessaygrader = false;
         if ($DB->get_manager()->table_exists('assignfeedback_aipdf')) {
-            $isessaygrader = $DB->record_exists(
+            $isessaygrader = $DB->record_exists_select(
                 'assign_plugin_config',
+                'assignment = :assignment AND plugin = :plugin AND name = :name AND ' .
+                    $DB->sql_compare_text('value', 10) . ' = :value',
                 ['assignment' => $assign->id, 'plugin' => 'aipdf', 'name' => 'enabled', 'value' => '1']
             );
         }
