@@ -49,8 +49,6 @@ class generator {
     public static function native_generate(int $cmid, array $brief): string {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/mod/courseinfo/lib.php');
-        require_once($CFG->dirroot . '/mod/courseinfo/classes/scanner.php');
-        require_once($CFG->dirroot . '/mod/courseinfo/classes/manifest_storage.php');
         $cm = get_coursemodule_from_id('courseinfo', $cmid, 0, false, MUST_EXIST);
         $instance = $DB->get_record('courseinfo', ['id' => $cm->instance], '*', MUST_EXIST);
         $course = $DB->get_record('course', ['id' => $cm->course], '*', MUST_EXIST);
@@ -158,8 +156,7 @@ class generator {
      * @return array
      */
     public static function native_status(int $cmid, string $jobid): array {
-        global $CFG, $DB;
-        require_once($CFG->dirroot . '/mod/courseinfo/classes/manifest_storage.php');
+        global $DB;
         $cm = get_coursemodule_from_id('courseinfo', $cmid, 0, false, MUST_EXIST);
         $instance = $DB->get_record('courseinfo', ['id' => $cm->instance], '*', MUST_EXIST);
         if ($jobid === 'already-generated' && !empty($instance->generatedhtml)) {

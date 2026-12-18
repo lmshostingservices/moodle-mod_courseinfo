@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/custom_box
+
+    A teacher-added box on the page.
+
+    Example context (json):
+    {"id": "box-1", "icon": "fa-star", "heading": "Notes", "body": "<p>Text</p>", "canmanage": true}
+}}
+<div class="ci-card ci-custom-box" data-box-id="{{id}}">
+    {{#canmanage}}
+    <div class="ci-box-controls">
+        <button type="button" class="ci-box-ctrl" data-action="box-up" title="{{#str}} moveup, core {{/str}}" aria-label="{{#str}} moveup, core {{/str}}"><i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+        <button type="button" class="ci-box-ctrl" data-action="box-down" title="{{#str}} movedown, core {{/str}}" aria-label="{{#str}} movedown, core {{/str}}"><i class="fa fa-arrow-down" aria-hidden="true"></i></button>
+        <button type="button" class="ci-box-ctrl" data-action="box-edit" title="{{#str}} editbox, mod_courseinfo {{/str}}" aria-label="{{#str}} editbox, mod_courseinfo {{/str}}"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+        <button type="button" class="ci-box-ctrl" data-action="box-delete" title="{{#str}} deletebox, mod_courseinfo {{/str}}" aria-label="{{#str}} deletebox, mod_courseinfo {{/str}}"><i class="fa fa-trash" aria-hidden="true"></i></button>
+    </div>
+    {{/canmanage}}
+    <div class="ci-box-heading {{#canmanage}}ci-box-heading-controls{{/canmanage}}">
+        <div class="ci-icon"><i class="fa {{icon}}" aria-hidden="true"></i></div>
+        <h3>{{#heading}}{{heading}}{{/heading}}{{^heading}}{{#str}} customsection, mod_courseinfo {{/str}}{{/heading}}</h3>
+    </div>
+    <div class="ci-box-body">{{{body}}}</div>
+</div>

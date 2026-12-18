@@ -92,10 +92,10 @@ class byok {
         }
         $result = self::jobs()->get($jobid);
         if ($result === false) {
-            return ['ok' => false, 'error' => 'Job not found or expired'];
+            return ['ok' => false, 'error' => get_string('error_jobexpired', 'courseinfo')];
         }
         if (empty($result['success'])) {
-            return ['ok' => true, 'status' => 'error', 'error' => $result['error'] ?? 'Generation failed'];
+            return ['ok' => true, 'status' => 'error', 'error' => $result['error'] ?? get_string('generationfailed', 'courseinfo')];
         }
         return ['ok' => true, 'status' => 'done', 'result' => $result];
     }
@@ -124,7 +124,7 @@ class byok {
     public static function generate(array $p): array {
         \core_php_time_limit::raise(600);
         if (isset($p['framework']) && !in_array($p['framework'], self::FRAMEWORKS, true)) {
-            return ['success' => false, 'error' => 'Invalid request parameters'];
+            return ['success' => false, 'error' => get_string('byok_badrequest', 'courseinfo')];
         }
         try {
             [$systemprompt, $userprompt] = self::prompts($p);
@@ -142,7 +142,7 @@ class byok {
             $html = preg_match('/<[^>]+>[\s\S]*<\/[^>]+>/', $airesponse, $m) ? $m[0] : $airesponse;
         }
         if (!self::js_truthy($html)) {
-            return ['success' => false, 'error' => 'AI returned empty content'];
+            return ['success' => false, 'error' => get_string('byok_empty', 'courseinfo')];
         }
         $html = self::clean_html((string) $html);
         $data = [

@@ -1,5 +1,18 @@
 # AI Course Information
 
+## [1.2.0] - 2026-12-18
+
+Changes made for the Moodle Plugins directory review (MMRT-383). Nothing to do after upgrading; the upgrade moves existing custom boxes and banner colours for you.
+
+- Custom boxes and the banner colour are now stored with the activity, so they are included in backups, copied when the activity is duplicated and removed when it is deleted. Before, they were kept in the plugin settings and were lost on duplicate or restore.
+- Learner acknowledgements are deleted with the activity and included in backups (with user data). Acknowledgements left behind by activities deleted earlier are cleaned up during the upgrade.
+- The page is now built with Moodle templates and the browser code uses Moodle's web services (the old ajax.php is gone). Only teachers who can manage the activity can check a generation job, and only for a job they started in that activity.
+- A finished generation is now saved straight away. Before, the page could be lost if the teacher left before it appeared.
+- All text on the page, in the editor and in messages can now be translated.
+- The credit check sends the LMS Labs key in the request body instead of the address.
+- Learners now see the banner colour the teacher picked.
+- Requires Moodle 4.2 or later (supported: 4.2 to 5.3).
+
 ## [1.1.3] - 2026-12-09
 
 - Privacy: learner acknowledgements (who acknowledged, when, IP address and browser) are now declared, exported and deleted through Moodle's privacy tools. Before, the plugin wrongly said it stored no personal data. The course structure sent to LMS Labs to write the page is also declared.

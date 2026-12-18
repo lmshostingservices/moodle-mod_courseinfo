@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="mod/courseinfo/db" VERSION="2026110503" COMMENT="AI Course Information module tables">
+<XMLDB PATH="mod/courseinfo/db" VERSION="2026121800" COMMENT="AI Course Information module tables">
   <TABLES>
     <TABLE NAME="courseinfo" COMMENT="AI Course Information activity instances">
       <FIELDS>
@@ -19,6 +19,8 @@
         <FIELD NAME="generatedjson" TYPE="text" NOTNULL="false" COMMENT="Generated course information JSON data"/>
         <FIELD NAME="scanneddata" TYPE="text" NOTNULL="false" COMMENT="Last scanned activity data JSON"/>
         <FIELD NAME="volumebreakdown" TYPE="text" NOTNULL="false" COMMENT="Volume of learning breakdown JSON"/>
+        <FIELD NAME="customboxes" TYPE="text" NOTNULL="false" COMMENT="Teacher-added boxes as JSON"/>
+        <FIELD NAME="herocolour" TYPE="char" LENGTH="9" NOTNULL="false" COMMENT="Banner colour override, hex"/>
         <FIELD NAME="lastgenerated" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Timestamp of last generation"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>

@@ -30,13 +30,28 @@ class backup_courseinfo_activity_structure_step extends backup_activity_structur
      * Define structure.
      */
     protected function define_structure() {
+        $userinfo = $this->get_setting_value('userinfo');
+
         $courseinfo = new backup_nested_element('courseinfo', ['id'], [
             'name', 'intro', 'introformat', 'unitcode', 'unittitle', 'nominalhours',
-            'framework', 'frameworkdata',
+            'enablevol', 'enableasqa', 'framework', 'frameworkdata',
             'generatedhtml', 'generatedjson', 'scanneddata', 'volumebreakdown',
-            'lastgenerated', 'timecreated', 'timemodified',
+            'customboxes', 'herocolour', 'lastgenerated', 'timecreated', 'timemodified',
         ]);
+        $acks = new backup_nested_element('acknowledgements');
+        $ack = new backup_nested_element('acknowledgement', ['id'], [
+            'userid', 'timeacknowledged', 'ipaddress', 'useragent',
+        ]);
+        $courseinfo->add_child($acks);
+        $acks->add_child($ack);
+
         $courseinfo->set_source_table('courseinfo', ['id' => backup::VAR_ACTIVITYID]);
+        if ($userinfo) {
+            $ack->set_source_table('courseinfo_ack', ['courseinfoid' => backup::VAR_PARENTID]);
+        }
+        $ack->annotate_ids('user', 'userid');
+        $courseinfo->annotate_files('mod_courseinfo', 'intro', null);
+
         return $this->prepare_activity_structure($courseinfo);
     }
 }

@@ -1,6 +1,6 @@
 # AI Course Information
 
-Release: 1.1.3
+Release: 1.2.0
 Component: mod_courseinfo
 
 ## Summary
@@ -20,7 +20,7 @@ Learners read the page and can acknowledge that they have read it. Teachers see 
 - Works with AI Course Builder, which can pass the unit outcomes and teaching context.
 
 ## Requirements
-- Moodle 4.0 to 5.3.
+- Moodle 4.2 to 5.3.
 - An LMS Labs account (Site ID and API key from lms-labs.com), entered in the plugin settings or in LMS Labs Central Config (local_aiconfig). Generating a page uses LMS Labs credits; viewing and acknowledging it does not.
 
 ## Privacy

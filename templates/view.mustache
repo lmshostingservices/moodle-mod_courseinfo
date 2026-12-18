@@ -1,0 +1,179 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/view
+
+    The Course Information activity page.
+
+    Context variables required for this template:
+    * cmid - course module id
+    * canmanage - the user can scan, generate and edit
+    * hascontent - a page has been generated
+    * themestyle - CSS custom properties with the theme colours
+    * generatedhtml - the generated page (stored HTML)
+    * boxes - custom boxes
+    * volumehtml - Volume of Learning panel (teachers)
+
+    Example context (json):
+    {
+        "cmid": 3, "canmanage": true, "hascontent": true, "enablevol": true,
+        "primary": "#1a73e8", "secondary": "#1a73e8", "herocolour": "",
+        "themestyle": "--ci-primary:#1a73e8;", "unitcode": "BSBWHS211", "unittitle": "Contribute to WHS",
+        "nominalhours": 20, "ackcount": 2, "generatelabel": "Regenerate Course Information",
+        "generatedhtml": "<div class=\"ci-header\"><h2>Course</h2></div>",
+        "boxes": [{"id": "box-1", "icon": "fa-star", "heading": "Notes", "body": "<p>Text</p>", "canmanage": true}],
+        "volumehtml": "", "learner": false, "acknowledged": false, "ackdate": "", "activityname": "Course info"
+    }
+}}
+<div id="courseinfo-app" class="courseinfo-app{{#herocolour}} ci-has-hero{{/herocolour}}" data-region="courseinfo-app" data-cmid="{{cmid}}"
+     data-canmanage="{{#canmanage}}1{{/canmanage}}{{^canmanage}}0{{/canmanage}}"
+     data-enablevol="{{#enablevol}}1{{/enablevol}}{{^enablevol}}0{{/enablevol}}"
+     data-primary="{{primary}}" data-secondary="{{secondary}}" data-herocolour="{{herocolour}}"
+     data-activityname="{{activityname}}"
+     style="{{themestyle}}">
+    {{#canmanage}}
+    <div id="courseinfo-toolbar" class="mb-3">
+        <div class="d-flex flex-wrap align-items-center ci-toolbar">
+            {{>mod_courseinfo/unit_badges}}
+            {{#hascontent}}
+                {{#ackcount}}
+                <span class="badge ci-badge-ack" title="{{#str}} ackcount_title, mod_courseinfo {{/str}}">
+                    <i class="fa fa-check-circle mr-1" aria-hidden="true"></i>
+                    {{#str}} ackcount, mod_courseinfo, {{ackcount}} {{/str}}
+                </span>
+                {{/ackcount}}
+                {{^ackcount}}
+                <span class="badge ci-badge-noack" title="{{#str}} acknone_title, mod_courseinfo {{/str}}">
+                    <i class="fa fa-clock-o mr-1" aria-hidden="true"></i> {{#str}} acknone, mod_courseinfo {{/str}}
+                </span>
+                {{/ackcount}}
+            {{/hascontent}}
+            <button type="button" id="btn-scan" class="btn btn-outline-secondary btn-sm" data-action="scan">
+                <i class="fa fa-search mr-1" aria-hidden="true"></i> {{#str}} scanactivities, mod_courseinfo {{/str}}
+            </button>
+            <button type="button" id="btn-generate" class="btn btn-primary btn-sm" data-action="generate">
+                <i class="fa fa-magic mr-1" aria-hidden="true"></i> <span data-region="generate-label">{{generatelabel}}</span>
+            </button>
+            <button type="button" id="btn-add-box" class="btn btn-outline-success btn-sm {{^hascontent}}d-none{{/hascontent}}"
+                    data-action="add-box" data-needs-content="1">
+                <i class="fa fa-plus-circle mr-1" aria-hidden="true"></i> {{#str}} addbox, mod_courseinfo {{/str}}
+            </button>
+            <button type="button" id="btn-edit" class="btn btn-outline-warning btn-sm {{^hascontent}}d-none{{/hascontent}}"
+                    data-action="edit" data-needs-content="1">
+                <i class="fa fa-pencil mr-1" aria-hidden="true"></i> {{#str}} edit, core {{/str}}
+            </button>
+            <button type="button" id="btn-save" class="btn btn-success btn-sm d-none" data-action="save-edit">
+                <i class="fa fa-check mr-1" aria-hidden="true"></i> {{#str}} savechanges, core {{/str}}
+            </button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-outline-secondary btn-sm d-none" data-action="cancel-edit">
+                <i class="fa fa-times mr-1" aria-hidden="true"></i> {{#str}} cancel, core {{/str}}
+            </button>
+            <button type="button" id="btn-print" class="btn btn-outline-secondary btn-sm {{^hascontent}}d-none{{/hascontent}}"
+                    data-action="print" data-needs-content="1">
+                <i class="fa fa-print mr-1" aria-hidden="true"></i> {{#str}} printcourseinfo, mod_courseinfo {{/str}}
+            </button>
+            <label id="btn-hero-color-wrap" class="btn btn-outline-info btn-sm ci-hero-picker {{^hascontent}}d-none{{/hascontent}}"
+                   title="{{#str}} herocolour_title, mod_courseinfo {{/str}}" data-needs-content="1">
+                <i class="fa fa-paint-brush" aria-hidden="true"></i> {{#str}} herocolour, mod_courseinfo {{/str}}
+                <input type="color" id="btn-hero-color" class="ci-hero-picker-input" data-region="hero-colour"
+                       value="{{#herocolour}}{{herocolour}}{{/herocolour}}{{^herocolour}}{{primary}}{{/herocolour}}"
+                       aria-label="{{#str}} herocolour_title, mod_courseinfo {{/str}}">
+            </label>
+        </div>
+    </div>
+    <div id="courseinfo-status" class="alert alert-info mb-3 d-none" data-region="status" role="status"></div>
+    <div id="courseinfo-scan-results" class="mb-3 d-none" data-region="scan-results"></div>
+    {{/canmanage}}
+
+    {{^canmanage}}
+        {{#enablevol}}
+        <div class="mb-3 d-flex flex-wrap align-items-center ci-toolbar">{{>mod_courseinfo/unit_badges}}</div>
+        {{/enablevol}}
+        {{#hascontent}}
+        <div class="mb-3">
+            <button type="button" id="btn-print" class="btn btn-outline-secondary btn-sm" data-action="print">
+                <i class="fa fa-print mr-1" aria-hidden="true"></i> {{#str}} printcourseinfo, mod_courseinfo {{/str}}
+            </button>
+        </div>
+        {{/hascontent}}
+        {{^hascontent}}
+        <div class="alert alert-info mb-3">
+            <i class="fa fa-info-circle mr-2" aria-hidden="true"></i> {{#str}} beingprepared, mod_courseinfo {{/str}}
+        </div>
+        {{/hascontent}}
+    {{/canmanage}}
+
+    <div id="courseinfo-generated" data-region="generated">
+        {{#hascontent}}{{{generatedhtml}}}{{/hascontent}}
+        {{^hascontent}}
+            {{#canmanage}}
+            <div class="alert alert-warning mb-3">
+                <i class="fa fa-info-circle mr-2" aria-hidden="true"></i> {{#str}} nocourseinfo, mod_courseinfo {{/str}}
+            </div>
+            {{/canmanage}}
+        {{/hascontent}}
+    </div>
+
+    <div id="courseinfo-custom-boxes" data-region="custom-boxes">
+        {{#boxes}}{{>mod_courseinfo/custom_box}}{{/boxes}}
+    </div>
+
+    <div id="courseinfo-volume" class="mt-4" data-region="volume">{{{volumehtml}}}</div>
+
+    {{#hascontent}}
+    <div id="courseinfo-ack-wrap" class="mt-4" data-region="ack">
+        {{#canmanage}}
+        <div class="ci-notice ci-notice-success">
+            <i class="fa fa-check-circle ci-notice-icon" aria-hidden="true"></i>
+            <div>
+                <div class="ci-notice-title">{{#str}} ackaudittitle, mod_courseinfo {{/str}}</div>
+                <div class="ci-notice-text">
+                    {{#ackcount}}{{#str}} ackauditsome, mod_courseinfo, {{ackcount}} {{/str}}{{/ackcount}}
+                    {{^ackcount}}{{#str}} ackauditnone, mod_courseinfo {{/str}}{{/ackcount}}
+                </div>
+            </div>
+        </div>
+        {{/canmanage}}
+        {{#learner}}
+            {{#acknowledged}}{{>mod_courseinfo/ack_confirmed}}{{/acknowledged}}
+            {{^acknowledged}}
+            <div id="ci-ack-box" class="ci-notice ci-notice-warning d-block">
+                <div class="d-flex align-items-start mb-3">
+                    <i class="fa fa-pencil-square-o ci-notice-icon" aria-hidden="true"></i>
+                    <div>
+                        <div class="ci-notice-title">{{#str}} ackrequiredtitle, mod_courseinfo {{/str}}</div>
+                        <div class="ci-notice-text">{{#str}} ackrequiredtext, mod_courseinfo {{/str}}</div>
+                    </div>
+                </div>
+                <label class="ci-ack-label">
+                    <input type="checkbox" id="ci-ack-checkbox" data-region="ack-checkbox">
+                    <span>{{#str}} ackconfirm, mod_courseinfo, {{activityname}} {{/str}}</span>
+                </label>
+                <div id="ci-ack-error" class="alert alert-danger py-2 d-none" data-region="ack-error" role="alert">
+                    {{#str}} acktickfirst, mod_courseinfo {{/str}}
+                </div>
+                <button id="ci-ack-btn" type="button" class="btn btn-warning btn-sm ci-ack-btn" data-action="acknowledge">
+                    <i class="fa fa-check mr-1" aria-hidden="true"></i> {{#str}} ackbutton, mod_courseinfo {{/str}}
+                </button>
+            </div>
+            {{/acknowledged}}
+        {{/learner}}
+    </div>
+    {{/hascontent}}
+
+    {{#canmanage}}{{>mod_courseinfo/box_modal}}{{/canmanage}}
+</div>
