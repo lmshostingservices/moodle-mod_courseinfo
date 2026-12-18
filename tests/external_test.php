@@ -125,8 +125,10 @@ final class external_test extends \externallib_advanced_testcase {
         local\service::remember_job('byokabc123', (int)$other->cmid);
 
         $this->setUser($teacher);
-        $result = external_api::clean_returnvalue(get_generation_status::execute_returns(),
-            get_generation_status::execute($instance->cmid, 'byokabc123'));
+        $result = external_api::clean_returnvalue(
+            get_generation_status::execute_returns(),
+            get_generation_status::execute($instance->cmid, 'byokabc123')
+        );
         $this->assertSame('error', $result['status']);
         $this->assertSame(get_string('error_jobnotfound', 'courseinfo'), $result['error']);
 
@@ -160,19 +162,33 @@ final class external_test extends \externallib_advanced_testcase {
             'timeacknowledged' => 1000, 'ipaddress' => '10.0.0.1', 'useragent' => 'test']);
 
         $this->setAdminUser();
-        $bc = new \backup_controller(\backup::TYPE_1COURSE, $course->id, \backup::FORMAT_MOODLE, \backup::INTERACTIVE_NO,
-            \backup::MODE_GENERAL, $USER->id);
+        $bc = new \backup_controller(
+            \backup::TYPE_1COURSE,
+            $course->id,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_GENERAL,
+            $USER->id
+        );
         $bc->get_plan()->get_setting('users')->set_value(true);
         $bc->execute_plan();
         $file = $bc->get_results()['backup_destination'];
         $bc->destroy();
         $backupid = 'courseinfo_' . random_string(8);
-        $file->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'),
-            make_backup_temp_directory($backupid));
+        $file->extract_to_pathname(
+            get_file_packer('application/vnd.moodle.backup'),
+            make_backup_temp_directory($backupid)
+        );
 
         $newcourseid = \restore_dbops::create_new_course('Restored', 'restored', $course->category);
-        $rc = new \restore_controller($backupid, $newcourseid, \backup::INTERACTIVE_NO, \backup::MODE_GENERAL, $USER->id,
-            \backup::TARGET_NEW_COURSE);
+        $rc = new \restore_controller(
+            $backupid,
+            $newcourseid,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_GENERAL,
+            $USER->id,
+            \backup::TARGET_NEW_COURSE
+        );
         $this->assertTrue($rc->execute_precheck());
         $rc->execute_plan();
         $rc->destroy();
