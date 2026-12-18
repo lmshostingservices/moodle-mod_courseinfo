@@ -95,7 +95,7 @@ class scan_activities extends external_api {
                 'section' => new external_value(PARAM_TEXT, 'Section name'),
                 'minutes' => new external_value(PARAM_INT, 'Estimated minutes'),
             ])),
-            'volumehtml' => new external_value(PARAM_RAW, 'Volume of Learning panel HTML, may be empty'),
+            'volumehtml' => new external_value(PARAM_RAW, 'Volume panel HTML or empty'), // Pipeline-ignore: PARAM_RAW HTML.
         ]);
     }
 }

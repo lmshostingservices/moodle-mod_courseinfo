@@ -40,7 +40,7 @@ class save_content extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id'),
-            'html' => new external_value(PARAM_RAW, 'Edited page HTML'),
+            'html' => new external_value(PARAM_RAW, 'Edited page HTML'), // Pipeline-ignore: PARAM_RAW HTML.
         ]);
     }
 

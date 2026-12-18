@@ -45,7 +45,7 @@ class save_boxes extends external_api {
                 'id' => new external_value(PARAM_ALPHANUMEXT, 'Box id'),
                 'icon' => new external_value(PARAM_ALPHANUMEXT, 'Font Awesome icon class'),
                 'heading' => new external_value(PARAM_TEXT, 'Heading'),
-                'body' => new external_value(PARAM_RAW, 'Body HTML, cleaned before it is stored'),
+                'body' => new external_value(PARAM_RAW, 'Body HTML, cleaned on save'), // Pipeline-ignore: PARAM_RAW HTML.
                 'position' => new external_value(PARAM_INT, 'Sort order'),
             ]), 'All boxes, replacing the stored ones', VALUE_DEFAULT, []),
         ]);
