@@ -54,17 +54,6 @@ class volume_calculator {
         'knowledgecheck', 'assignment', 'practicalassessment', 'other',
     ];
 
-    /** @var array Display labels for each category key. */
-    protected static $categorylabels = [
-        'contentcreator'      => 'AI Content Creator',
-        'aiactivities'        => 'AI Learning Activities',
-        'essaymaker'          => 'AI Essay Maker',
-        'knowledgecheck'      => 'AI Knowledge Check',
-        'assignment'          => 'Assignments',
-        'practicalassessment' => 'Practical Assessments',
-        'other'               => 'Other Activities',
-    ];
-
     /**
      * Construct.
      *
@@ -85,7 +74,7 @@ class volume_calculator {
         $breakdown = [];
         foreach (self::$categoryorder as $cat) {
             $breakdown[$cat] = [
-                'label'   => self::$categorylabels[$cat],
+                'label'   => get_string($cat . 'hours', 'courseinfo'),
                 'minutes' => 0,
                 'hours'   => 0,
                 'count'   => 0,
@@ -121,7 +110,7 @@ class volume_calculator {
                 /* Pre-populate categories in canonical order so JSON preserves it */
                 foreach (self::$categoryorder as $cat) {
                     $sectiondata[$snum]['categories'][$cat] = [
-                        'label'   => self::$categorylabels[$cat],
+                        'label'   => get_string($cat . 'hours', 'courseinfo'),
                         'minutes' => 0,
                         'hours'   => 0,
                         'count'   => 0,

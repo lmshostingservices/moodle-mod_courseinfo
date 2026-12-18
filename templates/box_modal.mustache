@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/box_modal
+
+    Add or edit a custom box (teachers).
+
+    Example context (json):
+    {}
+}}
+<div id="ci-box-modal" class="ci-overlay d-none" data-region="box-modal" role="dialog" aria-modal="true" aria-labelledby="ci-box-modal-title">
+    <div id="ci-box-modal-inner" class="ci-dialog">
+        <div class="ci-dialog-header">
+            <h4 id="ci-box-modal-title" data-region="box-modal-title">{{#str}} addbox_title, mod_courseinfo {{/str}}</h4>
+            <button type="button" class="ci-dialog-close" data-action="box-close" aria-label="{{#str}} closebuttontitle, core {{/str}}">&times;</button>
+        </div>
+        <div class="ci-dialog-body">
+            <div class="form-group mb-3">
+                <span class="ci-field-label">{{#str}} boxicon, mod_courseinfo {{/str}}</span>
+                <div id="ci-icon-picker" class="ci-icon-picker" data-region="icon-picker" role="listbox" aria-label="{{#str}} boxicon, mod_courseinfo {{/str}}">
+                    {{#icons}}
+                    <button type="button" class="ci-icon-option" data-icon="{{.}}" title="{{.}}" aria-label="{{.}}"><i class="fa {{.}}" aria-hidden="true"></i></button>
+                    {{/icons}}
+                </div>
+            </div>
+            <div class="form-group mb-3">
+                <label for="ci-box-heading" class="ci-field-label">{{#str}} boxheading, mod_courseinfo {{/str}}</label>
+                <input type="text" id="ci-box-heading" class="form-control mt-1" data-region="box-heading"
+                       placeholder="{{#str}} boxheading_placeholder, mod_courseinfo {{/str}}">
+            </div>
+            <div class="form-group mb-3">
+                <label for="ci-box-position" class="ci-field-label">{{#str}} boxposition, mod_courseinfo {{/str}}</label>
+                <select id="ci-box-position" class="form-control custom-select mt-1" data-region="box-position"></select>
+            </div>
+            <div class="form-group mb-0">
+                <span class="ci-field-label">{{#str}} boxcontent, mod_courseinfo {{/str}}</span>
+                {{>mod_courseinfo/editor_toolbar}}
+                <div id="ci-box-body" class="ci-box-editor" contenteditable="true" data-region="box-body" role="textbox" aria-multiline="true"
+                     aria-label="{{#str}} boxcontent, mod_courseinfo {{/str}}"></div>
+            </div>
+        </div>
+        <div class="ci-dialog-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-action="box-close">{{#str}} cancel, core {{/str}}</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="box-save">
+                <i class="fa fa-check mr-1" aria-hidden="true"></i> {{#str}} savebox, mod_courseinfo {{/str}}
+            </button>
+        </div>
+    </div>
+</div>

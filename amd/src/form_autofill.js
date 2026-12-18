@@ -1,218 +1,143 @@
-define([], function() {
-    'use strict';
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-    var debounceTimer = null;
-    var apiUrl = '';
+/**
+ * Look up a unit's nominal hours in the activity settings form.
+ *
+ * @module     mod_courseinfo/form_autofill
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 
-    /**
-     *
-     * @param {*} apiurl
-     */
-    function init(apiurl) {
-        apiUrl = apiurl || 'https://lms-labs.com';
+import {getString} from 'core/str';
 
-        var unitcodeField = document.getElementById('id_unitcode');
-        var unittitleField = document.getElementById('id_unittitle');
-        var nominalhoursField = document.getElementById('id_nominalhours');
+let apiUrl = 'https://lms-labs.com';
+let debounceTimer = null;
+let hideTimer = null;
 
-        if (!unitcodeField || !nominalhoursField) {
-            return;
-        }
-
-        injectLookupButton(unitcodeField, unittitleField, nominalhoursField);
-
-        unitcodeField.addEventListener('blur', function() {
-            var code = unitcodeField.value.trim();
-            if (code.length >= 6) {
-                lookupNominalHours(code, unittitleField, nominalhoursField);
-            }
-        });
-
-        unitcodeField.addEventListener('input', function() {
-            var code = unitcodeField.value.trim();
-            if (debounceTimer) {
-                clearTimeout(debounceTimer);
-            }
-            if (code.length >= 6) {
-                debounceTimer = setTimeout(function() {
-                    lookupNominalHours(code, unittitleField, nominalhoursField);
-                }, 800);
-            }
-        });
+/**
+ * Show a message under the hours field.
+ *
+ * @param {HTMLElement} field
+ * @param {String} message
+ * @param {String} type info, success or warning
+ * @param {Number} hideAfter Milliseconds, 0 to keep it.
+ */
+const showStatus = (field, message, type, hideAfter = 0) => {
+    let el = document.getElementById('nominalhours-lookup-status');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'nominalhours-lookup-status';
+        el.setAttribute('role', 'status');
+        field.parentNode.appendChild(el);
     }
-
-    /**
-     *
-     * @param {*} unitcodeField
-     * @param {*} unittitleField
-     * @param {*} nominalhoursField
-     */
-    function injectLookupButton(unitcodeField, unittitleField, nominalhoursField) {
-        var existingBtn = document.getElementById('btn-lookup-nominalhours');
-        if (existingBtn) {
-            return;
-        }
-
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = 'btn-lookup-nominalhours';
-        btn.textContent = 'Lookup NCVER Hours';
-        btn.style.cssText = [
-            'margin-left:8px',
-            'padding:3px 10px',
-            'font-size:12px',
-            'background:#1a73e8',
-            'color:#fff',
-            'border:none',
-            'border-radius:4px',
-            'cursor:pointer',
-            'vertical-align:middle',
-        ].join(';');
-
-        btn.addEventListener('mouseenter', function() {
-            btn.style.background = '#1557b0';
-        });
-        btn.addEventListener('mouseleave', function() {
-            btn.style.background = '#1a73e8';
-        });
-
-        btn.addEventListener('click', function() {
-            var code = unitcodeField.value.trim();
-            if (!code) {
-                showLookupStatus(nominalhoursField, 'Enter a unit code first (e.g. CHCCCS031).');
-                setTimeout(function() {
-                    hideLookupStatus(nominalhoursField);
-}, 4000);
-                return;
-            }
-            lookupNominalHours(code, unittitleField, nominalhoursField);
-        });
-
-        if (nominalhoursField.parentNode) {
-            nominalhoursField.parentNode.appendChild(btn);
-        }
+    el.className = 'alert alert-' + type + ' py-1 px-2 mt-1 mb-0 small ci-lookup-status';
+    el.textContent = message;
+    clearTimeout(hideTimer);
+    if (hideAfter) {
+        hideTimer = setTimeout(() => el.classList.add('d-none'), hideAfter);
     }
+};
 
-    /**
-     *
-     * @param {*} unitcode
-     * @param {*} titleField
-     * @param {*} hoursField
-     */
-    function lookupNominalHours(unitcode, titleField, hoursField) {
-        var code = unitcode.toUpperCase().replace(/\s+/g, '');
-        var url = apiUrl + '/api/moodle/course-info/nominal-hours/' + encodeURIComponent(code);
-
-        showLookupStatus(hoursField, 'Looking up ' + code + '...');
-
-        var btn = document.getElementById('btn-lookup-nominalhours');
-        if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'Looking up...';
-        }
-
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', url, true);
-        xhr.timeout = 15000;
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4) {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.textContent = 'Lookup NCVER Hours';
-                }
-                if (xhr.status === 200) {
-                    try {
-                        var data = JSON.parse(xhr.responseText);
-                        if (titleField && data.unitTitle && !titleField.value.trim()) {
-                            titleField.value = data.unitTitle;
-                        }
-                        if (data.success && data.nominalHours) {
-                            hoursField.value = data.nominalHours;
-                            // eslint-disable-next-line no-nested-ternary
-                            var src = data.source === 'ncver' ? 'NCVER' : data.source === 'database' ? 'RTO Compliance' : 'NCVER';
-                            showLookupStatus(hoursField, '\u2713 Found: ' + data.nominalHours + ' hours (' + src + ')');
-                            setTimeout(function() {
-                                hideLookupStatus(hoursField);
-}, 5000);
-                        } else {
-                            var titleMsg = data.unitTitle ? ' (' + data.unitTitle + ')' : '';
-                            showLookupStatus(hoursField, 'No NCVER hours found for ' + code + titleMsg + '. Enter manually.');
-                            setTimeout(function() {
-                                hideLookupStatus(hoursField);
-}, 6000);
-                        }
-                    } catch (e) {
-                        hideLookupStatus(hoursField);
-                    }
-                } else {
-                    showLookupStatus(hoursField, 'Lookup failed. Enter hours manually.');
-                    setTimeout(function() {
-                        hideLookupStatus(hoursField);
-}, 5000);
-                }
-            }
-        };
-        xhr.ontimeout = function() {
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = 'Lookup NCVER Hours';
-            }
-            showLookupStatus(hoursField, 'Lookup timed out. Enter hours manually.');
-            setTimeout(function() {
-                hideLookupStatus(hoursField);
-}, 5000);
-        };
-        xhr.send();
+/**
+ * Look up the hours and fill the form.
+ *
+ * @param {String} unitcode
+ * @param {HTMLElement|null} titleField
+ * @param {HTMLElement} hoursField
+ */
+const lookup = async(unitcode, titleField, hoursField) => {
+    const code = unitcode.toUpperCase().replace(/\s+/g, '');
+    const btn = document.getElementById('btn-lookup-nominalhours');
+    const buttonLabel = await getString('lookup_button', 'mod_courseinfo');
+    showStatus(hoursField, await getString('lookup_running', 'mod_courseinfo', code), 'info');
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = await getString('lookup_busy', 'mod_courseinfo');
     }
-
-    /**
-     *
-     * @param {*} field
-     * @param {*} msg
-     */
-    function showLookupStatus(field, msg) {
-        var statusId = 'nominalhours-lookup-status';
-        var el = document.getElementById(statusId);
-        if (!el) {
-            el = document.createElement('div');
-            el.id = statusId;
-            el.style.cssText = 'font-size:12px;margin-top:4px;padding:4px 8px;border-radius:4px;display:inline-block;';
-            if (field.parentNode) {
-                var wrapper = document.createElement('div');
-                field.parentNode.appendChild(wrapper);
-                wrapper.appendChild(el);
-            }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+        const response = await fetch(apiUrl + '/api/moodle/course-info/nominal-hours/' + encodeURIComponent(code),
+            {signal: controller.signal, credentials: 'omit'});
+        if (!response.ok) {
+            throw new Error(String(response.status));
         }
-        if (msg.indexOf('\u2713') === 0 || msg.indexOf('Found') === 0) {
-            el.style.color = '#155724';
-            el.style.backgroundColor = '#d4edda';
-            el.style.border = '1px solid #c3e6cb';
-        } else if (msg.indexOf('No NCVER') === 0 || msg.indexOf('Lookup failed') === 0 || msg.indexOf('timed out') >= 0) {
-            el.style.color = '#856404';
-            el.style.backgroundColor = '#fff3cd';
-            el.style.border = '1px solid #ffeeba';
+        const data = await response.json();
+        if (titleField && data.unitTitle && !titleField.value.trim()) {
+            titleField.value = data.unitTitle;
+        }
+        if (data.success && data.nominalHours) {
+            hoursField.value = data.nominalHours;
+            const source = await getString(data.source === 'database' ? 'lookup_source_rto' : 'lookup_source_ncver',
+                'mod_courseinfo');
+            showStatus(hoursField, await getString('lookup_found', 'mod_courseinfo', {hours: data.nominalHours, source}),
+                'success', 5000);
         } else {
-            el.style.color = '#0c5460';
-            el.style.backgroundColor = '#d1ecf1';
-            el.style.border = '1px solid #bee5eb';
+            const name = data.unitTitle ? code + ' (' + data.unitTitle + ')' : code;
+            showStatus(hoursField, await getString('lookup_notfound', 'mod_courseinfo', name), 'warning', 6000);
         }
-        el.textContent = msg;
-        el.style.display = 'inline-block';
-    }
-
-    /**
-     *
-     * @param {*} field
-     */
-    // eslint-disable-next-line no-unused-vars
-    function hideLookupStatus(field) {
-        var el = document.getElementById('nominalhours-lookup-status');
-        if (el) {
-            el.style.display = 'none';
+    } catch (e) {
+        const key = e.name === 'AbortError' ? 'lookup_timeout' : 'lookup_failed';
+        showStatus(hoursField, await getString(key, 'mod_courseinfo'), 'warning', 5000);
+    } finally {
+        clearTimeout(timeout);
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = buttonLabel;
         }
     }
+};
 
-    return {
-        init: init
-    };
-            });
+/**
+ * Add the lookup button and automatic lookup to the form.
+ *
+ * @param {String} apiurl LMS Labs address.
+ */
+export const init = async(apiurl) => {
+    apiUrl = apiurl || apiUrl;
+    const codeField = document.getElementById('id_unitcode');
+    const titleField = document.getElementById('id_unittitle');
+    const hoursField = document.getElementById('id_nominalhours');
+    if (!codeField || !hoursField || document.getElementById('btn-lookup-nominalhours')) {
+        return;
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-lookup-nominalhours';
+    btn.className = 'btn btn-primary btn-sm ml-2 ms-2';
+    btn.textContent = await getString('lookup_button', 'mod_courseinfo');
+    btn.addEventListener('click', async() => {
+        const code = codeField.value.trim();
+        if (!code) {
+            showStatus(hoursField, await getString('lookup_needcode', 'mod_courseinfo'), 'warning', 4000);
+            return;
+        }
+        lookup(code, titleField, hoursField);
+    });
+    hoursField.parentNode.appendChild(btn);
+
+    codeField.addEventListener('blur', () => {
+        if (codeField.value.trim().length >= 6) {
+            lookup(codeField.value.trim(), titleField, hoursField);
+        }
+    });
+    codeField.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        if (codeField.value.trim().length >= 6) {
+            debounceTimer = setTimeout(() => lookup(codeField.value.trim(), titleField, hoursField), 800);
+        }
+    });
+};

@@ -209,7 +209,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
    STATUS BAR
    ═══════════════════════════════════════════════════════════════════════ */
-#courseinfo-status {
+#courseinfo-status:not(.d-none) {
     /* stylelint-disable-next-line declaration-no-important */
     display: flex !important;
     align-items: center;
@@ -229,6 +229,22 @@
     /* stylelint-disable-next-line declaration-no-important */
     margin-bottom: 16px !important;
     animation: ci-status-in 0.22s ease;
+}
+
+#courseinfo-status.alert-danger {
+    /* stylelint-disable declaration-no-important */
+    color: #842029 !important;
+    background: #fde8e8 !important;
+    border-color: #f5c6cb !important;
+    /* stylelint-enable declaration-no-important */
+}
+
+#courseinfo-status.alert-success {
+    /* stylelint-disable declaration-no-important */
+    color: #14532d !important;
+    background: #f0f9f0 !important;
+    border-color: #b7dfb9 !important;
+    /* stylelint-enable declaration-no-important */
 }
 
 @keyframes ci-status-in {
@@ -931,6 +947,683 @@
 /* ═══════════════════════════════════════════════════════════════════════
    PRINT
    ═══════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   PAGE COMPONENTS (templates/*.mustache, 1.2.0)
+   ═══════════════════════════════════════════════════════════════════════ */
+#courseinfo-app .ci-toolbar {
+    gap: 8px;
+}
+
+#courseinfo-app .ci-badge-unit {
+    padding: 6px 12px;
+    font-size: 0.9em;
+    color: #fff;
+    background: var(--ci-primary, #1a73e8);
+    border-radius: 4px;
+}
+
+#courseinfo-app .ci-badge-hours {
+    padding: 6px 12px;
+    font-size: 0.9em;
+    border-radius: 4px;
+}
+
+#courseinfo-app .ci-badge-ack,
+#courseinfo-app .ci-badge-noack {
+    padding: 5px 10px;
+    font-size: 0.85em;
+    color: #fff;
+    border-radius: 4px;
+}
+
+#courseinfo-app .ci-badge-ack {
+    background: #1a7340;
+}
+
+#courseinfo-app .ci-badge-noack {
+    background: #856404;
+}
+
+#courseinfo-app .ci-hero-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#courseinfo-app .ci-hero-picker.d-none {
+    display: none;
+}
+
+#courseinfo-app .ci-hero-picker-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    opacity: 0;
+}
+
+#courseinfo-app.ci-has-hero #courseinfo-generated .ci-header {
+    /* stylelint-disable-next-line declaration-no-important */
+    background: var(--ci-hero) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    background-image: none !important;
+}
+
+#courseinfo-app .ci-hero-edit {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #fff;
+    white-space: nowrap;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+}
+
+#courseinfo-app #courseinfo-generated .fa,
+#courseinfo-app #courseinfo-generated i[class*="fa-"] {
+    /* stylelint-disable declaration-no-important */
+    display: inline-block !important;
+    font-family: FontAwesome, "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+    font-style: normal !important;
+    font-weight: 900 !important;
+    font-variant: normal !important;
+    text-transform: none !important;
+    /* stylelint-enable declaration-no-important */
+}
+
+#courseinfo-app #courseinfo-generated .ci-reveal {
+    /* stylelint-disable declaration-no-important */
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    /* stylelint-enable declaration-no-important */
+}
+
+#courseinfo-app #courseinfo-generated.ci-fading {
+    opacity: 0.25;
+    transition: opacity 0.3s ease;
+}
+
+#courseinfo-app #courseinfo-generated.ci-editing {
+    min-height: 200px;
+    border-radius: 4px;
+    outline: 2px solid var(--ci-primary, #1a73e8);
+}
+
+/* Notices (acknowledgement, volume gap). */
+#courseinfo-app .ci-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 8px;
+}
+
+#courseinfo-app .ci-notice.d-block {
+    display: block;
+}
+
+#courseinfo-app .ci-notice-success {
+    color: #2d6a4f;
+    background: #f0f9f0;
+    border: 1px solid #b7dfb9;
+}
+
+#courseinfo-app .ci-notice-success .ci-notice-icon,
+#courseinfo-app .ci-notice-success .ci-notice-title {
+    color: #1a7340;
+}
+
+#courseinfo-app .ci-notice-warning {
+    color: #5a3e00;
+    background: #fff8e1;
+    border: 1px solid #f0c040;
+}
+
+#courseinfo-app .ci-notice-warning .ci-notice-icon {
+    color: #856404;
+}
+
+#courseinfo-app .ci-notice-sm {
+    display: block;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.88em;
+}
+
+#courseinfo-app .ci-notice-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 22px;
+}
+
+#courseinfo-app .ci-notice-icon-lg {
+    font-size: 28px;
+}
+
+#courseinfo-app .ci-notice-title {
+    font-size: 0.95em;
+    font-weight: 700;
+}
+
+#courseinfo-app .ci-notice-text {
+    margin-top: 3px;
+    font-size: 0.88em;
+}
+
+#courseinfo-app .ci-ack-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #3d2c00;
+    cursor: pointer;
+}
+
+#courseinfo-app .ci-ack-label input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+}
+
+#courseinfo-app .ci-ack-btn {
+    font-weight: 600;
+    color: #fff;
+    background: #856404;
+    border-color: #856404;
+}
+
+/* Cards built by the plugin (scan results, volume, custom boxes). */
+#courseinfo-app .ci-card-heading,
+#courseinfo-app .ci-box-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+#courseinfo-app .ci-box-heading-controls {
+    padding-right: 160px;
+}
+
+#courseinfo-app .ci-card-heading h3,
+#courseinfo-app .ci-box-heading h3 {
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#courseinfo-app .ci-card-heading .ci-icon,
+#courseinfo-app .ci-box-heading .ci-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ci-primary, #1a73e8);
+    background: var(--ci-surface, #eef2ff);
+    border-radius: 50%;
+}
+
+#courseinfo-app .ci-custom-box {
+    position: relative;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+#courseinfo-app .ci-box-body {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #475569;
+}
+
+#courseinfo-app .ci-box-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+#courseinfo-app .ci-box-ctrl {
+    padding: 4px 7px;
+    font-size: 12px;
+    color: #57606a;
+    cursor: pointer;
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 5px;
+}
+
+#courseinfo-app .ci-box-ctrl:hover,
+#courseinfo-app .ci-box-ctrl:focus {
+    background: #eef0f3;
+}
+
+#courseinfo-app .ci-box-ctrl:focus,
+#courseinfo-app .ci-box-controls:focus-within {
+    opacity: 1;
+}
+
+#courseinfo-app .ci-volume,
+#courseinfo-app .ci-scan {
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+#courseinfo-app .ci-tiles {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#courseinfo-app .ci-tile {
+    flex: 1;
+    padding: 14px 12px;
+    text-align: center;
+    background: var(--ci-surface, #eef2ff);
+    border-radius: 8px;
+}
+
+#courseinfo-app .ci-tile-value {
+    font-size: 1.9em;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#courseinfo-app .ci-tile-value.ci-text-primary {
+    color: var(--ci-primary, #1a73e8);
+}
+
+#courseinfo-app .ci-tile-label {
+    margin-top: 4px;
+    font-size: 0.82em;
+    color: #64748b;
+}
+
+#courseinfo-app .ci-tile.ci-ok .ci-tile-value,
+#courseinfo-app .ci-tile.ci-ok .ci-tile-status {
+    font-weight: 600;
+    color: var(--ci-secondary, #34a853);
+}
+
+#courseinfo-app .ci-tile.ci-bad .ci-tile-value,
+#courseinfo-app .ci-tile.ci-bad .ci-tile-status {
+    font-weight: 600;
+    color: #dc3545;
+}
+
+#courseinfo-app .ci-table {
+    width: 100%;
+    font-size: 0.88em;
+    border-collapse: collapse;
+}
+
+#courseinfo-app .ci-table th {
+    padding: 8px 6px;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 2px solid var(--ci-border, #dbeafe);
+}
+
+#courseinfo-app .ci-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--ci-border, #dbeafe);
+}
+
+#courseinfo-app .ci-table-striped tbody tr:nth-child(even) {
+    background: var(--ci-surface, #eef2ff);
+}
+
+#courseinfo-app .ci-table .ci-section-row td {
+    padding: 6px 4px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--ci-primary, #1a73e8);
+    background: var(--ci-surface, #eef2ff);
+}
+
+#courseinfo-app .ci-table .ci-indent {
+    padding-left: 22px;
+}
+
+#courseinfo-app .ci-table .ci-total-row td {
+    font-weight: 700;
+    border-top: 2px solid var(--ci-border, #dbeafe);
+    border-bottom: 0;
+}
+
+#courseinfo-app .ci-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: #607d8b;
+    border-radius: 2px;
+}
+
+#courseinfo-app .ci-swatch-contentcreator {
+    background: var(--ci-primary, #1a73e8);
+}
+
+#courseinfo-app .ci-swatch-aiactivities {
+    background: var(--ci-secondary, #34a853);
+}
+
+#courseinfo-app .ci-swatch-essaymaker {
+    background: #ea4335;
+}
+
+#courseinfo-app .ci-swatch-knowledgecheck {
+    background: #fbbc04;
+}
+
+#courseinfo-app .ci-swatch-assignment {
+    background: #673ab7;
+}
+
+#courseinfo-app .ci-swatch-practicalassessment {
+    background: #ff6d00;
+}
+
+#courseinfo-app .ci-swatch-videoactivity {
+    background: #2196f3;
+}
+
+#courseinfo-app .ci-type-pill {
+    padding: 2px 7px;
+    font-size: 0.85em;
+    color: #333;
+    white-space: nowrap;
+    background: #e8eaed;
+    border-radius: 4px;
+}
+
+#courseinfo-app .ci-env-badge {
+    margin-right: 4px;
+    color: #fff;
+}
+
+#courseinfo-app .ci-env-primary {
+    background: var(--ci-primary, #1a73e8);
+}
+
+#courseinfo-app .ci-env-secondary {
+    background: var(--ci-secondary, #34a853);
+}
+
+#courseinfo-app .ci-env-support {
+    background: #ea4335;
+}
+
+#courseinfo-app .ci-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    vertical-align: middle;
+    border-radius: 20px;
+}
+
+#courseinfo-app .ci-pill-ok {
+    background: #16a34a;
+}
+
+#courseinfo-app .ci-pill-bad {
+    background: #dc2626;
+}
+
+/* Box editor dialog. */
+#courseinfo-app .ci-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#courseinfo-app .ci-dialog {
+    max-width: 640px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+#courseinfo-app .ci-dialog-header,
+#courseinfo-app .ci-dialog-footer {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+#courseinfo-app .ci-dialog-header {
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#courseinfo-app .ci-dialog-header h4 {
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+#courseinfo-app .ci-dialog-close {
+    font-size: 1.4em;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+#courseinfo-app .ci-dialog-body {
+    padding: 24px;
+}
+
+#courseinfo-app .ci-dialog-footer {
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#courseinfo-app .ci-field-label {
+    display: block;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#courseinfo-app .ci-icon-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 180px;
+    padding: 4px;
+    margin-top: 8px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#courseinfo-app .ci-icon-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+    color: var(--ci-primary, #1a73e8);
+    cursor: pointer;
+    background: var(--ci-icon-bg, #f0f4ff);
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+
+#courseinfo-app .ci-icon-option.ci-selected {
+    border-color: var(--ci-primary, #1a73e8);
+}
+
+#courseinfo-app .ci-box-editor {
+    min-height: 120px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    border: 1px solid #e2e8f0;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    outline: none;
+}
+
+body.ci-modal-open {
+    overflow: hidden;
+}
+
+/* Formatting toolbar. */
+#courseinfo-app .ci-rte-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    margin-top: 8px;
+    user-select: none;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px 8px 0 0;
+}
+
+#courseinfo-app .ci-page-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: 10px;
+}
+
+#courseinfo-app .ci-page-toolbar .ci-rte-toolbar {
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+}
+
+#courseinfo-app .ci-rte-btn {
+    padding: 4px 7px;
+    font-size: 13px;
+    line-height: 1;
+    color: #24292f;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+#courseinfo-app .ci-rte-btn:hover,
+#courseinfo-app .ci-rte-btn:focus {
+    background: #f0f3f6;
+    border-color: #d0d7de;
+}
+
+#courseinfo-app .ci-rte-select {
+    max-width: 120px;
+    padding: 4px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 5px;
+}
+
+#courseinfo-app .ci-rte-divider {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1px;
+    height: 20px;
+    margin: 0 3px;
+    background: #d0d7de;
+}
+
+#courseinfo-app .ci-rte-colour {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 2px 6px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#courseinfo-app .ci-rte-colour input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+}
+
+#courseinfo-app .ci-rte-colour-letter {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: #24292f;
+}
+
+#courseinfo-app .ci-rte-colour-letter-hl {
+    padding: 0 2px;
+    background: #ff0;
+}
+
+#courseinfo-app .ci-rte-colour-bar {
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: #000;
+    border-radius: 1px;
+}
+
+#courseinfo-app .ci-rte-colour-bar-hl {
+    background: #ff0;
+}
+
+.ci-lookup-status {
+    display: inline-block;
+}
+
+.ci-print {
+    margin: 20px;
+    font-size: 13px;
+    color: #333;
+}
+
 @media print {
     #courseinfo-toolbar,
     #courseinfo-status,

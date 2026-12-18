@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/volume_panel
+
+    Volume of Learning summary (teachers).
+
+    Example context (json):
+    {
+        "totalhours": 18, "nominalhours": 20, "compliant": false, "showgap": true,
+        "gap": {"gap": 2, "nominal": 20},
+        "sections": [{"name": "Topic 1", "rows": [{"category": "assignment", "label": "Assignments", "count": 1,
+            "hours": 0.8, "indent": true}]}]
+    }
+}}
+<div class="ci-card ci-volume">
+    <div class="ci-card-heading">
+        <div class="ci-icon"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
+        <h3>{{#str}} volumesummary, mod_courseinfo {{/str}}</h3>
+    </div>
+    <div class="ci-tiles">
+        <div class="ci-tile"><div class="ci-tile-value ci-text-primary">{{totalhours}}</div><div class="ci-tile-label">{{#str}} totalhours, mod_courseinfo {{/str}}</div></div>
+        <div class="ci-tile"><div class="ci-tile-value">{{nominalhours}}</div><div class="ci-tile-label">{{#str}} nominalrequired, mod_courseinfo {{/str}}</div></div>
+        <div class="ci-tile {{#compliant}}ci-ok{{/compliant}}{{^compliant}}ci-bad{{/compliant}}">
+            <div class="ci-tile-value"><i class="fa {{#compliant}}fa-check-circle{{/compliant}}{{^compliant}}fa-exclamation-triangle{{/compliant}}" aria-hidden="true"></i></div>
+            <div class="ci-tile-label ci-tile-status">{{#compliant}}{{#str}} compliant, mod_courseinfo {{/str}}{{/compliant}}{{^compliant}}{{#str}} noncompliant, mod_courseinfo {{/str}}{{/compliant}}</div>
+        </div>
+    </div>
+    {{#showgap}}
+    <div class="ci-notice ci-notice-warning ci-notice-sm">
+        <i class="fa fa-exclamation-triangle mr-2" aria-hidden="true"></i>
+        {{#gap}}{{#str}} volumegap, mod_courseinfo, { "gap": {{gap}}, "nominal": {{nominal}} } {{/str}}{{/gap}}
+    </div>
+    {{/showgap}}
+    <table class="ci-table">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} category, mod_courseinfo {{/str}}</th>
+                <th scope="col" class="text-center">{{#str}} activities, mod_courseinfo {{/str}}</th>
+                <th scope="col" class="text-right text-end">{{#str}} hourscol, mod_courseinfo {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#sections}}
+                {{#name}}
+                <tr class="ci-section-row"><td colspan="3"><i class="fa fa-folder-open-o mr-2" aria-hidden="true"></i>{{name}}</td></tr>
+                {{/name}}
+                {{#rows}}
+                <tr>
+                    <td class="{{#indent}}ci-indent{{/indent}}"><span class="ci-swatch ci-swatch-{{category}}"></span>{{label}}</td>
+                    <td class="text-center">{{count}}</td>
+                    <td class="text-right text-end font-weight-bold">{{#str}} hrs, mod_courseinfo, {{hours}} {{/str}}</td>
+                </tr>
+                {{/rows}}
+            {{/sections}}
+            <tr class="ci-total-row">
+                <td>{{#str}} total, core {{/str}}</td><td></td>
+                <td class="text-right text-end">{{#str}} hrs, mod_courseinfo, {{totalhours}} {{/str}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -138,6 +138,7 @@ function courseinfo_delete_instance($id) {
     if (!$DB->record_exists('courseinfo', ['id' => $id])) {
         return false;
     }
+    $DB->delete_records('courseinfo_ack', ['courseinfoid' => $id]);
     $DB->delete_records('courseinfo', ['id' => $id]);
     return true;
 }

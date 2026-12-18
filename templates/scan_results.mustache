@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/scan_results
+
+    Result of scanning the course activities (teachers).
+
+    Example context (json):
+    {
+        "total": 1, "hasactivities": true, "aicourseformat": true, "aitutor": false, "aisupport": false, "hasenv": true,
+        "activities": [{"num": 1, "name": "Quiz 1", "type": "quiz", "typelabel": "Quiz", "section": "Topic 1", "time": "10 min"}],
+        "volumehtml": ""
+    }
+}}
+<div class="ci-card ci-scan">
+    <div class="ci-card-heading">
+        <div class="ci-icon"><i class="fa fa-search" aria-hidden="true"></i></div>
+        <h3>{{#str}} scanresults, mod_courseinfo {{/str}}</h3>
+    </div>
+    <p>{{#str}} activitiesfound, mod_courseinfo, {{total}} {{/str}}</p>
+    {{#hasenv}}
+    <div class="mb-3">
+        {{#aicourseformat}}<span class="badge ci-env-badge ci-env-primary">{{#str}} env_aicourseformat, mod_courseinfo {{/str}}</span>{{/aicourseformat}}
+        {{#aitutor}}<span class="badge ci-env-badge ci-env-secondary">{{#str}} env_aitutor, mod_courseinfo {{/str}}</span>{{/aitutor}}
+        {{#aisupport}}<span class="badge ci-env-badge ci-env-support">{{#str}} env_aisupport, mod_courseinfo {{/str}}</span>{{/aisupport}}
+    </div>
+    {{/hasenv}}
+    {{#hasactivities}}
+    <table class="ci-table ci-table-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">{{#str}} activity, mod_courseinfo {{/str}}</th>
+                <th scope="col">{{#str}} type, mod_courseinfo {{/str}}</th>
+                <th scope="col">{{#str}} section, core {{/str}}</th>
+                <th scope="col" class="text-right text-end">{{#str}} esttime, mod_courseinfo {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#activities}}
+            <tr>
+                <td class="text-muted">{{num}}</td>
+                <td><span class="ci-swatch ci-swatch-{{type}}"></span>{{name}}</td>
+                <td><span class="ci-type-pill">{{typelabel}}</span></td>
+                <td>{{section}}</td>
+                <td class="text-right text-end text-muted">{{time}}</td>
+            </tr>
+            {{/activities}}
+        </tbody>
+    </table>
+    {{/hasactivities}}
+</div>
+{{{volumehtml}}}

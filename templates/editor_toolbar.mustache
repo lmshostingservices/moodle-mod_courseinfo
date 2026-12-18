@@ -1,0 +1,72 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_courseinfo/editor_toolbar
+
+    Formatting toolbar for the page editor (full) and the box editor.
+
+    Example context (json):
+    {"full": true}
+}}
+<div class="ci-rte-toolbar {{#full}}ci-rte-toolbar-full{{/full}}" data-region="rte-toolbar" role="toolbar">
+    {{#full}}
+    <select class="ci-rte-select" data-rte="formatBlock" title="{{#str}} rte_textstyle, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_textstyle, mod_courseinfo {{/str}}">
+        <option value="p">{{#str}} rte_paragraph, mod_courseinfo {{/str}}</option>
+        <option value="h2">{{#str}} rte_heading, mod_courseinfo, 2 {{/str}}</option>
+        <option value="h3">{{#str}} rte_heading, mod_courseinfo, 3 {{/str}}</option>
+        <option value="h4">{{#str}} rte_heading, mod_courseinfo, 4 {{/str}}</option>
+        <option value="pre">{{#str}} rte_preformatted, mod_courseinfo {{/str}}</option>
+    </select>
+    <select class="ci-rte-select" data-rte="fontSize" title="{{#str}} rte_fontsize, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_fontsize, mod_courseinfo {{/str}}">
+        <option value="1">{{#str}} rte_small, mod_courseinfo {{/str}}</option>
+        <option value="3" selected>{{#str}} rte_normal, mod_courseinfo {{/str}}</option>
+        <option value="4">{{#str}} rte_large, mod_courseinfo {{/str}}</option>
+        <option value="5">{{#str}} rte_xlarge, mod_courseinfo {{/str}}</option>
+        <option value="6">{{#str}} rte_xxlarge, mod_courseinfo {{/str}}</option>
+    </select>
+    <span class="ci-rte-divider"></span>
+    {{/full}}
+    <button type="button" class="ci-rte-btn" data-rte="bold" title="{{#str}} rte_bold, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_bold, mod_courseinfo {{/str}}"><i class="fa fa-bold" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="italic" title="{{#str}} rte_italic, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_italic, mod_courseinfo {{/str}}"><i class="fa fa-italic" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="underline" title="{{#str}} rte_underline, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_underline, mod_courseinfo {{/str}}"><i class="fa fa-underline" aria-hidden="true"></i></button>
+    {{#full}}
+    <button type="button" class="ci-rte-btn" data-rte="strikeThrough" title="{{#str}} rte_strike, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_strike, mod_courseinfo {{/str}}"><i class="fa fa-strikethrough" aria-hidden="true"></i></button>
+    {{/full}}
+    <span class="ci-rte-divider"></span>
+    <button type="button" class="ci-rte-btn" data-rte="justifyLeft" title="{{#str}} rte_alignleft, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_alignleft, mod_courseinfo {{/str}}"><i class="fa fa-align-left" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="justifyCenter" title="{{#str}} rte_aligncentre, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_aligncentre, mod_courseinfo {{/str}}"><i class="fa fa-align-center" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="justifyRight" title="{{#str}} rte_alignright, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_alignright, mod_courseinfo {{/str}}"><i class="fa fa-align-right" aria-hidden="true"></i></button>
+    <span class="ci-rte-divider"></span>
+    <button type="button" class="ci-rte-btn" data-rte="insertUnorderedList" title="{{#str}} rte_bullets, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_bullets, mod_courseinfo {{/str}}"><i class="fa fa-list-ul" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="insertOrderedList" title="{{#str}} rte_numbers, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_numbers, mod_courseinfo {{/str}}"><i class="fa fa-list-ol" aria-hidden="true"></i></button>
+    <span class="ci-rte-divider"></span>
+    <label class="ci-rte-colour" title="{{#str}} rte_textcolour, mod_courseinfo {{/str}}">
+        <span class="ci-rte-colour-letter">A</span><span class="ci-rte-colour-bar" data-region="colour-bar"></span>
+        <input type="color" value="#000000" data-rte-colour="foreColor" aria-label="{{#str}} rte_textcolour, mod_courseinfo {{/str}}">
+    </label>
+    {{#full}}
+    <label class="ci-rte-colour" title="{{#str}} rte_highlight, mod_courseinfo {{/str}}">
+        <span class="ci-rte-colour-letter ci-rte-colour-letter-hl">A</span><span class="ci-rte-colour-bar ci-rte-colour-bar-hl" data-region="colour-bar"></span>
+        <input type="color" value="#ffff00" data-rte-colour="hiliteColor" aria-label="{{#str}} rte_highlight, mod_courseinfo {{/str}}">
+    </label>
+    <span class="ci-rte-divider"></span>
+    <button type="button" class="ci-rte-btn" data-rte="createLink" title="{{#str}} rte_link, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_link, mod_courseinfo {{/str}}"><i class="fa fa-link" aria-hidden="true"></i></button>
+    <button type="button" class="ci-rte-btn" data-rte="unlink" title="{{#str}} rte_unlink, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_unlink, mod_courseinfo {{/str}}"><i class="fa fa-unlink" aria-hidden="true"></i></button>
+    {{/full}}
+    <span class="ci-rte-divider"></span>
+    <button type="button" class="ci-rte-btn" data-rte="removeFormat" title="{{#str}} rte_clear, mod_courseinfo {{/str}}" aria-label="{{#str}} rte_clear, mod_courseinfo {{/str}}"><i class="fa fa-eraser" aria-hidden="true"></i></button>
+</div>
